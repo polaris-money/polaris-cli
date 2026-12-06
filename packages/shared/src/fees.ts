@@ -32,6 +32,19 @@ export const TIER_REWARDS: Record<Tier, TierRewards> = {
   black: { bps: 300, monthlyCapUsd: "20000", afterCapBps: 150 },
 };
 
+/**
+ * Cashback on virtual card purchases (coming soon: earned once Privy gives
+ * us card transactions server-side). Unlike TIER_REWARDS (Polaris payments
+ * to Polaris businesses, funded by the merchant fee), it comes out of
+ * Polaris's pocket. Same monthly caps as business cashback.
+ */
+export const CARD_TIER_REWARDS: Record<Tier, TierRewards> = {
+  base: { bps: 100, monthlyCapUsd: null, afterCapBps: 100 },
+  gold: { bps: 150, monthlyCapUsd: null, afterCapBps: 150 },
+  platinum: { bps: 150, monthlyCapUsd: "5000", afterCapBps: 150 },
+  black: { bps: 150, monthlyCapUsd: "20000", afterCapBps: 150 },
+};
+
 /** The best reward rate any tier earns ("up to 3% cashback"). */
 export const MAX_REWARD_BPS = Math.max(
   ...Object.values(TIER_REWARDS).map((r) => r.bps),
