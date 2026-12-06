@@ -1537,8 +1537,14 @@
     "md_source": "Leia este guia na web: {url}",
     "cta_title": "Abra uma conta grátis em poucos minutos.",
     "cta_body": "Sem mensalidade e sem saldo mínimo. Comece pela web ou baixe o app.",
-    "nav_guides": "Guias",
-    "footer_agents": "Para agentes de IA",
-    "footer_llms": "llms.txt"
+    "nav_guides": "Guias"
+  },
+  "Footer": {
+    "product": "Produto",
+    "agents": "Para agentes de IA",
+    "connect_agent": "Conectar um agente",
+    "contact": "Contato",
+    "email_label": "Envie um e-mail",
+    "x_label": "Polaris Money no X"
   }
 }

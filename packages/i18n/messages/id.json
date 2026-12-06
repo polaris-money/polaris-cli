@@ -1537,8 +1537,14 @@
     "md_source": "Baca panduan ini di web: {url}",
     "cta_title": "Buka akun gratis dalam beberapa menit.",
     "cta_body": "Tanpa biaya bulanan dan tanpa saldo minimum. Mulai di web atau unduh aplikasinya.",
-    "nav_guides": "Panduan",
-    "footer_agents": "Untuk agen AI",
-    "footer_llms": "llms.txt"
+    "nav_guides": "Panduan"
+  },
+  "Footer": {
+    "product": "Produk",
+    "agents": "Untuk agen AI",
+    "connect_agent": "Hubungkan agen",
+    "contact": "Kontak",
+    "email_label": "Kirim email",
+    "x_label": "Polaris Money di X"
   }
 }

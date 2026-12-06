@@ -1537,8 +1537,14 @@
     "md_source": "在网页上阅读本指南：{url}",
     "cta_title": "几分钟即可免费开户。",
     "cta_body": "无月费，无最低余额。可在网页上开始，或下载应用。",
-    "nav_guides": "指南",
-    "footer_agents": "面向 AI 代理",
-    "footer_llms": "llms.txt"
+    "nav_guides": "指南"
+  },
+  "Footer": {
+    "product": "产品",
+    "agents": "面向 AI 代理",
+    "connect_agent": "连接 AI 代理",
+    "contact": "联系我们",
+    "email_label": "给我们发邮件",
+    "x_label": "Polaris Money 的 X 账号"
   }
 }

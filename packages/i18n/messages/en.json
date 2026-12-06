@@ -1537,8 +1537,14 @@
     "md_source": "Read this guide on the web: {url}",
     "cta_title": "Open a free account in a few minutes.",
     "cta_body": "No monthly fee and no minimum balance. Start on the web or download the app.",
-    "nav_guides": "Guides",
-    "footer_agents": "For AI agents",
-    "footer_llms": "llms.txt"
+    "nav_guides": "Guides"
+  },
+  "Footer": {
+    "product": "Product",
+    "agents": "For AI agents",
+    "connect_agent": "Connect an agent",
+    "contact": "Contact",
+    "email_label": "Email us",
+    "x_label": "Polaris Money on X"
   }
 }
