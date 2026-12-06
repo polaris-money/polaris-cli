@@ -1513,5 +1513,32 @@
     "install_cta": "Buka Google Play",
     "help": "Jika halaman pengujian menyatakan aplikasi tidak tersedia, pastikan Anda bergabung ke grup dengan akun Google yang sama dengan yang dipakai di Google Play. Ada pertanyaan? Kirim email ke hello@polaris.money.",
     "iphone": "Pakai iPhone? <link>Ikut pratinjau di TestFlight</link>."
+  },
+  "Guides": {
+    "index_title": "Panduan",
+    "index_heading": "Cara kerja Polaris Money",
+    "index_description": "Panduan langkah demi langkah tentang akun, pembayaran, kartu, tim, agen AI, dan hadiah di Polaris Money.",
+    "home": "Beranda",
+    "updated": "Diperbarui {date}",
+    "read": "Baca panduan",
+    "all_guides": "Semua panduan",
+    "unlimited": "tanpa batas",
+    "illustration": "Polaris Money di iPhone",
+    "actions_label": "Tindakan halaman",
+    "actions_more": "Cara lain menggunakan halaman ini",
+    "copy": "Salin halaman",
+    "copied": "Tersalin",
+    "copy_hint": "Salin halaman ini sebagai Markdown untuk alat AI",
+    "view_md": "Lihat sebagai Markdown",
+    "view_md_hint": "Buka halaman ini sebagai teks biasa",
+    "open_in": "Buka di {app}",
+    "open_in_hint": "Tanyakan kepada {app} tentang halaman ini",
+    "ai_prompt": "Baca {url} agar saya bisa bertanya tentang halaman tersebut.",
+    "md_source": "Baca panduan ini di web: {url}",
+    "cta_title": "Buka akun gratis dalam beberapa menit.",
+    "cta_body": "Tanpa biaya bulanan dan tanpa saldo minimum. Mulai di web atau unduh aplikasinya.",
+    "nav_guides": "Panduan",
+    "footer_agents": "Untuk agen AI",
+    "footer_llms": "llms.txt"
   }
 }

@@ -1513,5 +1513,32 @@
     "install_cta": "Abrir o Google Play",
     "help": "Se a página de testes disser que o app não está disponível, confira se você entrou no grupo com a mesma conta Google conectada ao Google Play. Dúvidas? Escreva para hello@polaris.money.",
     "iphone": "Tem um iPhone? <link>Participe da prévia no TestFlight</link>."
+  },
+  "Guides": {
+    "index_title": "Guias",
+    "index_heading": "Como a Polaris Money funciona",
+    "index_description": "Guias passo a passo sobre contas, pagamentos, cartões, equipes, agentes de IA e recompensas na Polaris Money.",
+    "home": "Início",
+    "updated": "Atualizado em {date}",
+    "read": "Ler o guia",
+    "all_guides": "Todos os guias",
+    "unlimited": "ilimitados",
+    "illustration": "Polaris Money no iPhone",
+    "actions_label": "Ações da página",
+    "actions_more": "Mais formas de usar esta página",
+    "copy": "Copiar página",
+    "copied": "Copiado",
+    "copy_hint": "Copie esta página em Markdown para usar com ferramentas de IA",
+    "view_md": "Ver como Markdown",
+    "view_md_hint": "Abra esta página como texto simples",
+    "open_in": "Abrir no {app}",
+    "open_in_hint": "Pergunte ao {app} sobre esta página",
+    "ai_prompt": "Leia {url} para que eu possa fazer perguntas sobre esse conteúdo.",
+    "md_source": "Leia este guia na web: {url}",
+    "cta_title": "Abra uma conta grátis em poucos minutos.",
+    "cta_body": "Sem mensalidade e sem saldo mínimo. Comece pela web ou baixe o app.",
+    "nav_guides": "Guias",
+    "footer_agents": "Para agentes de IA",
+    "footer_llms": "llms.txt"
   }
 }

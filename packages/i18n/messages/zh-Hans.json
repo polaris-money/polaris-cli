@@ -1513,5 +1513,32 @@
     "install_cta": "打开 Google Play",
     "help": "如果测试页面显示应用不可用，请确认你加入论坛时使用的 Google 账号与登录 Google Play 的账号相同。有疑问？请发邮件至 hello@polaris.money。",
     "iphone": "使用 iPhone？<link>在 TestFlight 上加入预览</link>。"
+  },
+  "Guides": {
+    "index_title": "指南",
+    "index_heading": "Polaris Money 使用指南",
+    "index_description": "Polaris Money 账户、付款、卡片、团队、AI 代理和奖励的分步指南。",
+    "home": "首页",
+    "updated": "更新于 {date}",
+    "read": "阅读指南",
+    "all_guides": "所有指南",
+    "unlimited": "不限",
+    "illustration": "iPhone 上的 Polaris Money",
+    "actions_label": "页面操作",
+    "actions_more": "使用此页面的更多方式",
+    "copy": "复制页面",
+    "copied": "已复制",
+    "copy_hint": "将此页面复制为 Markdown，供 AI 工具使用",
+    "view_md": "以 Markdown 查看",
+    "view_md_hint": "以纯文本打开此页面",
+    "open_in": "在 {app} 中打开",
+    "open_in_hint": "向 {app} 询问此页面的内容",
+    "ai_prompt": "请阅读 {url}，以便我就其内容提问。",
+    "md_source": "在网页上阅读本指南：{url}",
+    "cta_title": "几分钟即可免费开户。",
+    "cta_body": "无月费，无最低余额。可在网页上开始，或下载应用。",
+    "nav_guides": "指南",
+    "footer_agents": "面向 AI 代理",
+    "footer_llms": "llms.txt"
   }
 }
