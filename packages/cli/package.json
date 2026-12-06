@@ -1,0 +1,58 @@
+{
+  "name": "@polarismoney/cli",
+  "version": "0.2.0",
+  "description": "Polaris Money from the terminal: accounts, balances, payments, purchases and subscriptions for AI agents and scripts.",
+  "keywords": [
+    "polaris",
+    "polaris-money",
+    "payments",
+    "stablecoins",
+    "ai-agents",
+    "mcp",
+    "cli",
+    "skill",
+    "claude",
+    "codex"
+  ],
+  "homepage": "https://www.polaris.money",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/polaris-money/polaris-cli.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/polaris-money/polaris-cli/issues"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "polaris": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "polaris": "node dist/index.js",
+    "prepack": "tsup"
+  },
+  "devDependencies": {
+    "@polaris/shared": "workspace:*",
+    "@types/node": "^20",
+    "tsup": "^8.5.0",
+    "typescript": "~6.0.3",
+    "viem": "^2.58.8",
+    "vitest": "^5.1.2"
+  }
+}
