@@ -14,6 +14,7 @@
     "noTransactions": "Nenhuma transação ainda. Adicione dinheiro para começar.",
     "version": "Versão {version} ({build})",
     "updateId": "atualização {id}",
+    "runtime": "runtime {id}",
     "updateReady": "Atualização pronta · Reiniciar",
     "updateAvailable": "Atualização disponível · Baixar"
   },
