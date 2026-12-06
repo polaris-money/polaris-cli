@@ -1547,5 +1547,14 @@
     "contact": "Contacto",
     "email_label": "Escríbenos",
     "x_label": "Polaris Money en X"
+  },
+  "Alternatives": {
+    "nav": "Comparar",
+    "index_title": "Alternativas",
+    "index_heading": "Cómo se compara Polaris Money",
+    "index_description": "Cómo se compara Polaris Money con otras cuentas en stablecoins, tarjetas cripto y cuentas de empresa, para equipos y agentes de IA.",
+    "read": "Leer la comparación",
+    "all": "Todas las comparaciones",
+    "note": "Revisamos la información pública de {name} ({site}) el {date}. Los productos, los precios y la disponibilidad cambian, así que consulta {site} para ver lo más reciente. {name} es una marca de su titular, y Polaris Money no está afiliada a ella."
   }
 }

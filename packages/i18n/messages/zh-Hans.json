@@ -1547,5 +1547,14 @@
     "contact": "联系我们",
     "email_label": "给我们发邮件",
     "x_label": "Polaris Money 的 X 账号"
+  },
+  "Alternatives": {
+    "nav": "对比",
+    "index_title": "替代方案",
+    "index_heading": "Polaris Money 对比",
+    "index_description": "面向团队和 AI 代理，看看 Polaris Money 与其他稳定币账户、加密卡和企业账户相比有何不同。",
+    "read": "阅读对比",
+    "all": "所有对比",
+    "note": "我们于 {date} 查阅了 {name} 的公开信息（{site}）。产品、价格和可用性可能会变化，请访问 {site} 了解最新信息。{name} 是其所有者的商标，Polaris Money 与其没有关联。"
   }
 }

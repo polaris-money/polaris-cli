@@ -1547,5 +1547,14 @@
     "contact": "Contact",
     "email_label": "Email us",
     "x_label": "Polaris Money on X"
+  },
+  "Alternatives": {
+    "nav": "Compare",
+    "index_title": "Alternatives",
+    "index_heading": "Polaris Money compared",
+    "index_description": "How Polaris Money compares with other stablecoin accounts, crypto cards and business accounts, for teams and AI agents.",
+    "read": "Read the comparison",
+    "all": "All comparisons",
+    "note": "We checked {name}'s public information ({site}) on {date}. Products, prices and availability change, so check {site} for the latest. {name} is a trademark of its owner, and Polaris Money isn't affiliated with it."
   }
 }

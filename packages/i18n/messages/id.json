@@ -1547,5 +1547,14 @@
     "contact": "Kontak",
     "email_label": "Kirim email",
     "x_label": "Polaris Money di X"
+  },
+  "Alternatives": {
+    "nav": "Bandingkan",
+    "index_title": "Alternatif",
+    "index_heading": "Perbandingan Polaris Money",
+    "index_description": "Bagaimana Polaris Money dibandingkan dengan akun stablecoin, kartu kripto, dan rekening bisnis lainnya, untuk tim dan agen AI.",
+    "read": "Baca perbandingannya",
+    "all": "Semua perbandingan",
+    "note": "Kami memeriksa informasi publik {name} ({site}) pada {date}. Produk, harga, dan ketersediaan dapat berubah, jadi periksa {site} untuk informasi terbaru. {name} adalah merek dagang milik pemiliknya, dan Polaris Money tidak berafiliasi dengannya."
   }
 }
