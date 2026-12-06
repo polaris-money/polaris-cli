@@ -95,6 +95,7 @@ import type {
 } from "./notifications";
 import {
   base64ToBytes,
+  type OwnerSignatureRequest,
   type Payment,
   type PaymentsPage,
   type PaymentsResponse,
@@ -102,6 +103,7 @@ import {
   type QuoteRequest,
   type SendRequest,
   type SignerUpdates,
+  signOwnerRequest,
   signPayment,
   type TransactionDetail,
 } from "./payments";
@@ -1250,6 +1252,42 @@ export const mutations = {
         { method: "DELETE" },
       ),
     invalidates: [queryKeys.account(accountId), queryKeys.agents],
+  }),
+
+  /**
+   * Changes an agent account (its per-payment cap, or taking the agent's key
+   * off the wallets): the owner signs it on this device, then it applies.
+   */
+  changeAgentAccount: (api: Api, accountId: string, sign: PaymentSigner) => ({
+    mutationFn: async (
+      change:
+        | { type: "cap"; perPaymentCap: string | null }
+        | { type: "removeSigner" },
+    ) => {
+      const req = await api<OwnerSignatureRequest>(
+        `/api/accounts/${accountId}/agent/prepare`,
+        { method: "POST", body: JSON.stringify({ change }) },
+      );
+      const signed = await signOwnerRequest(req, sign);
+      return api<AccountDetail>(`/api/accounts/${accountId}/agent`, {
+        method: "POST",
+        body: JSON.stringify({ change, ...signed }),
+      });
+    },
+    invalidates: [queryKeys.accounts, queryKeys.account(accountId)],
+  }),
+
+  /** Disconnects an agent account's agent (it can't pay any more). */
+  disconnectAccountAgent: (api: Api, accountId: string) => ({
+    mutationFn: () =>
+      api<{ ok: true }>(`/api/accounts/${accountId}/agent`, {
+        method: "DELETE",
+      }),
+    invalidates: [
+      queryKeys.accounts,
+      queryKeys.account(accountId),
+      queryKeys.agents,
+    ],
   }),
 
   setApprovalPolicy: (api: Api, accountId: string) => ({

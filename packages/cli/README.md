@@ -42,6 +42,10 @@ Add `--json` to any command for machine-readable output. Payments above the limi
 
 `polaris shop acme` lists what the business sells, with product and price IDs. `polaris buy` shows the amount (and, for subscriptions, when it renews) and asks before paying. Subscriptions are charged again every period from the same account, within the CLI's limits, until you run `polaris unsubscribe` or cancel them in the app. A cancelled subscription stays usable until the end of the period already paid.
 
+### Agent accounts
+
+When you run `polaris login`, you can give the CLI an account of its own instead of access to your existing accounts. It can only spend what you move into it, each payment can be capped, and Privy (our wallet provider) enforces that cap on every payment. The CLI keeps its own signing key in `~/.config/polaris/keys.json` (readable only by you); Polaris prepares each payment, the CLI signs it, and neither can pay alone. Top it up or move money out in the Polaris app, and disconnect it there anytime.
+
 ### Cards
 
 Each USD account can have one virtual Visa debit card, which spends from the account as purchases happen. The CLI sees the card of every account it can access. `polaris request-card` asks the account owner for a card on an account that has none: they get a notification and finish it in the Polaris app (an identity check the first time, then approving the card on their device). The CLI never sees card numbers.

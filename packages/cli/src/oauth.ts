@@ -3,6 +3,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { createServer } from "node:http";
 import { hostname } from "node:os";
 import { loadSession, type Session, saveSession } from "./credentials";
+import { signerPublicKey } from "./signer";
 
 // OAuth 2.1 for a native app (RFC 8252): dynamic client registration, PKCE,
 // and a loopback redirect on a random local port.
@@ -166,6 +167,9 @@ export async function login(
       code_challenge_method: "S256",
       state,
       resource: baseUrl,
+      // Our own key: an agent account opened now pays only with its
+      // signature (made on this machine).
+      polaris_signer_key: signerPublicKey(baseUrl),
     }).toString();
 
     log("Opening your browser to connect the Polaris CLI…");

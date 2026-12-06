@@ -431,6 +431,8 @@ export type CheckoutError =
   | "business_network"
   /** Subscriptions renew with Polaris's key: the account needs automatic payments. */
   | "delegation_off"
+  /** Agent accounts don't subscribe (renewals would need the agent online). */
+  | "agent_account"
   | "currency_mismatch"
   | "not_ready";
 

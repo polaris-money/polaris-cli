@@ -29,6 +29,7 @@ import {
 } from "@polaris/shared";
 import { clearSession, credentialsPath, loadSession } from "./credentials";
 import { accessToken, CliError, login, revoke } from "./oauth";
+import { signIfNeeded } from "./signer";
 import {
   installSkill,
   SKILL_AGENTS,
@@ -107,6 +108,10 @@ const ERRORS: Record<string, string> = {
   expired: "This payment link has expired.",
   used: "This payment link was already paid.",
   self: "You can't pay a business you own, or one owned by this account's owner.",
+  agent_account:
+    "Agent accounts can't do that (no subscriptions, teammates or approval rules).",
+  policy_violation:
+    "Refused by the account's limits (max per payment, or not a plain payment).",
   not_cancellable:
     "This subscription isn't active, so there's nothing to cancel.",
   card_exists: "This account already has a card (one card per account).",
@@ -229,10 +234,13 @@ async function main(argv: string[]): Promise<void> {
       const res = await api<AccountsResponse>("/api/accounts");
       out(res.accounts, () =>
         table(
-          ["ID", "NAME", "CURRENCY", "BALANCE", "USD"],
+          ["ID", "NAME", "TYPE", "CURRENCY", "BALANCE", "USD"],
           res.accounts.map((a) => [
             a.id,
             a.name,
+            a.kind === "agent"
+              ? `agent${a.agent?.perPaymentCap ? ` (max ${a.agent.perPaymentCap}/payment)` : ""}`
+              : "standard",
             a.currency,
             a.balance,
             a.usdValue,
@@ -329,12 +337,16 @@ async function main(argv: string[]): Promise<void> {
         values.yes,
       );
       if (!ok) return;
-      const payment = await api<Payment>(
-        `/api/accounts/${encodeURIComponent(account)}/payments`,
-        {
-          method: "POST",
-          body: JSON.stringify({ recipient: to, amount, asset, network }),
-        },
+      const payment = await signIfNeeded(
+        api,
+        baseUrl,
+        await api<Payment>(
+          `/api/accounts/${encodeURIComponent(account)}/payments`,
+          {
+            method: "POST",
+            body: JSON.stringify({ recipient: to, amount, asset, network }),
+          },
+        ),
       );
       out(payment, () => describePayment(payment));
       if (payment.status === "failed") process.exitCode = 1;
@@ -453,10 +465,14 @@ async function main(argv: string[]): Promise<void> {
         : `Pay ${q.amount} ${q.currency}`;
       const details = `${what} from account ${account}, in ${q.asset} on ${q.network}.${q.needsApproval ? " Needs a teammate's approval." : ""}`;
       if (!(await confirm(`${details}\nContinue?`, values.yes))) return;
-      const r = await api<CheckoutResult>("/api/checkout/pay", {
+      const paid = await api<CheckoutResult>("/api/checkout/pay", {
         method: "POST",
         body: JSON.stringify(req),
       });
+      const r = {
+        ...paid,
+        payment: await signIfNeeded(api, baseUrl, paid.payment),
+      };
       out(r, () =>
         [
           describePayment(r.payment),

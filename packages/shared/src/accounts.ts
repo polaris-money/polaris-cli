@@ -99,6 +99,33 @@ export interface AssetBalance {
   usdValue: string;
 }
 
+/**
+ * "agent": an account dedicated to one AI agent. The agent signs its own
+ * payments with its own key (Privy key quorum on the wallets), and a Privy
+ * policy limits that key to token transfers up to a per-payment cap. The
+ * money is ring-fenced: the agent only spends what the owner moves in.
+ */
+export type AccountKind = "standard" | "agent";
+
+/** Currencies an agent account can hold (stablecoins). */
+export const AGENT_ACCOUNT_CURRENCIES: readonly Currency[] = ["USD", "EUR"];
+
+/** Who holds an agent account's signing key. */
+export type AgentKeyHolder = "agent" | "polaris";
+
+export interface AgentAccountInfo {
+  agentId: string;
+  agentName: string;
+  /** "agent": on the agent's machine (CLI); "polaris": held for an MCP agent. */
+  keyHolder: AgentKeyHolder;
+  /** Most one payment can be (account currency, decimal), enforced by Privy. */
+  perPaymentCap: string | null;
+  /** "disconnected": the agent was removed (the owner withdraws or closes). */
+  status: "active" | "disconnected";
+  /** Whether the agent's key is still a signer on the wallets. */
+  signerAttached: boolean;
+}
+
 export interface AccountSummary {
   id: string;
   name: string;
@@ -107,6 +134,9 @@ export interface AccountSummary {
   /** Total in the account's currency (decimal string). */
   balance: string;
   usdValue: string;
+  kind: AccountKind;
+  /** Agent accounts: their agent. */
+  agent: AgentAccountInfo | null;
 }
 
 export interface AccountsResponse {

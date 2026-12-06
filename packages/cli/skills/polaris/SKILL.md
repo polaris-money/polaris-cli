@@ -30,6 +30,15 @@ Always pass `--json` and read the JSON; don't parse the tables.
 
 Amounts are decimal strings in the asset's units (e.g. `"12.50"`). Run `polaris --help` for the assets and networks the CLI accepts.
 
+## Agent accounts
+
+When the user connects the CLI, they can give it **an account of its own** (an agent account, `kind: "agent"` in `polaris accounts --json`). It's the safest setup, and the one to suggest:
+
+- It can only spend what the user moves into it, so its balance is your budget. If it runs low, ask the user to top it up in the Polaris app.
+- Each payment may be capped (`agent.perPaymentCap`). Privy, the wallet provider, refuses anything above it, or anything that isn't a plain payment.
+- The CLI signs its own payments with a key kept on this machine (`~/.config/polaris/keys.json`). Never print, copy or move that file.
+- Agent accounts can't start subscriptions.
+
 ## Moving money
 
 Payments are real and can't be undone. Before any command that pays, cancels or subscribes:

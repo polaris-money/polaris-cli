@@ -1,6 +1,6 @@
 {
   "name": "@polarismoney/cli",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Polaris Money from the terminal: accounts, balances, payments, purchases and subscriptions for AI agents and scripts.",
   "keywords": [
     "polaris",

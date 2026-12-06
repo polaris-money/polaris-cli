@@ -14,6 +14,11 @@ export interface AgentAccountAccess {
   spentThisMonth: string;
   /** Whether the caller can change limits or remove the agent from this account. */
   canManage: boolean;
+  /**
+   * Its own agent account: limits live in its Privy policy (changed on the
+   * account's page), and disconnecting the agent is how it leaves.
+   */
+  agentAccount: boolean;
 }
 
 export interface Agent {
@@ -39,6 +44,10 @@ export interface UpdateAgentLimitsRequest {
 export interface AuthorizeInfo {
   clientName: string;
   kind: AgentKind;
+  /** The agent brings its own signing key (the CLI): it keeps it. */
+  ownKey: boolean;
+  /** The agent's existing agent account, when reconnecting. */
+  agentAccount: { id: string; name: string; currency: Currency } | null;
   /** Accounts the user can grant (admin or above), with any existing grant. */
   accounts: {
     id: string;
@@ -64,8 +73,27 @@ export interface AuthorizeRequest {
   state: string | null;
   resource: string | null;
   scope: string | null;
-  /** Empty means "Deny". */
+  /** The agent's public key (base64 SPKI, P-256): from `polaris_signer_key`. */
+  signer_key?: string | null;
+  /** Access to existing accounts. Empty, with no `newAccount`, means "Deny". */
   grants: AuthorizeGrant[];
+  /** Opens an account dedicated to this agent. */
+  newAccount?: NewAgentAccount | null;
+  /** Reconnecting: keep using the agent's existing agent account. */
+  keep?: boolean;
+}
+
+/** An account dedicated to the agent being connected. */
+export interface NewAgentAccount {
+  name: string;
+  currency: Currency;
+  /** Most one payment can be (decimal, account currency), or null for no cap. */
+  perPaymentCap: string | null;
+}
+
+/** PATCH /api/accounts/{id}/agent: what the owner changes (signed on device). */
+export interface AgentAccountCapRequest {
+  perPaymentCap: string | null;
 }
 
 export interface AuthorizeResponse {

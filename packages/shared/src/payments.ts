@@ -51,7 +51,8 @@ export interface CreatePaymentRequest {
 
 /** Who a payment goes to: a Polaris user, or an external address on one network. */
 export type SendTarget =
-  | { type: "user"; userId: string }
+  /** `accountId`: one of your own accounts (top up or empty an agent account). */
+  | { type: "user"; userId: string; accountId?: string }
   | { type: "address"; address: string; network: NetworkId };
 
 /** Body of POST /api/accounts/{id}/payments/quote. `amount` is in the account currency. */
@@ -511,6 +512,36 @@ export async function signPayment(
 export interface SignerUpdates {
   requestExpiry: number;
   items: { walletId: string; payload: string }[];
+}
+
+/**
+ * Changes only an account's owner can make, as bytes they sign on their
+ * device (an agent account's cap, removing an agent's key). Then POSTed back
+ * with `signatures` in the same order of `items`, by `id`.
+ */
+export interface OwnerSignatureRequest {
+  requestExpiry: number;
+  items: { id: string; payload: string }[];
+}
+
+export interface OwnerSignatureSubmit {
+  requestExpiry: number;
+  signatures: { id: string; signature: string }[];
+}
+
+/** Signs an OwnerSignatureRequest's payloads with the owner's key. */
+export async function signOwnerRequest(
+  req: OwnerSignatureRequest,
+  sign: (bytes: Uint8Array) => Promise<string>,
+): Promise<OwnerSignatureSubmit> {
+  const signatures: { id: string; signature: string }[] = [];
+  for (const item of req.items) {
+    signatures.push({
+      id: item.id,
+      signature: await sign(base64ToBytes(item.payload)),
+    });
+  }
+  return { requestExpiry: req.requestExpiry, signatures };
 }
 
 /** POST /api/signer: the owner's signatures over SignerUpdates' payloads. */
