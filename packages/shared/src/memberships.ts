@@ -160,6 +160,8 @@ export interface PlanLimits {
   products: number | null;
   /** Active payment links of the user's business. */
   paymentLinks: number | null;
+  /** Open virtual cards (not canceled) the user holds. */
+  cards: number | null;
 }
 
 /**
@@ -176,6 +178,7 @@ export const PLAN_LIMITS: Record<Tier, PlanLimits> = {
     agents: 1,
     products: 10,
     paymentLinks: 10,
+    cards: 2,
   },
   gold: {
     teamAccounts: 3,
@@ -185,6 +188,7 @@ export const PLAN_LIMITS: Record<Tier, PlanLimits> = {
     agents: 3,
     products: 50,
     paymentLinks: 50,
+    cards: 10,
   },
   platinum: {
     teamAccounts: 10,
@@ -194,6 +198,7 @@ export const PLAN_LIMITS: Record<Tier, PlanLimits> = {
     agents: 10,
     products: null,
     paymentLinks: null,
+    cards: 50,
   },
   black: {
     teamAccounts: null,
@@ -203,6 +208,7 @@ export const PLAN_LIMITS: Record<Tier, PlanLimits> = {
     agents: null,
     products: null,
     paymentLinks: null,
+    cards: null,
   },
 };
 
@@ -218,7 +224,8 @@ export type PlanLimitError =
   | "plan_named_approvers"
   | "plan_agents"
   | "plan_products"
-  | "plan_links";
+  | "plan_links"
+  | "plan_cards";
 
 export const PLAN_LIMIT_ERRORS: readonly PlanLimitError[] = [
   "plan_team_accounts",
@@ -228,6 +235,7 @@ export const PLAN_LIMIT_ERRORS: readonly PlanLimitError[] = [
   "plan_agents",
   "plan_products",
   "plan_links",
+  "plan_cards",
 ];
 
 /**
@@ -268,11 +276,13 @@ export interface PlanLine {
     | "benefit_agents"
     | "benefit_agents_unlimited"
     | "benefit_catalog"
-    | "benefit_catalog_unlimited";
+    | "benefit_catalog_unlimited"
+    | "benefit_cards"
+    | "benefit_cards_unlimited";
   values?: Record<string, number>;
 }
 
-/** The business lines of a tier's card (team, approvals, agents, catalog). */
+/** The business lines of a tier's card (team, approvals, agents, catalog, cards). */
 export function planLines(tier: Tier): PlanLine[] {
   const l = PLAN_LIMITS[tier];
   return [
@@ -293,5 +303,8 @@ export function planLines(tier: Tier): PlanLine[] {
     l.products === null
       ? { key: "benefit_catalog_unlimited" }
       : { key: "benefit_catalog", values: { count: l.products } },
+    l.cards === null
+      ? { key: "benefit_cards_unlimited" }
+      : { key: "benefit_cards", values: { count: l.cards } },
   ];
 }

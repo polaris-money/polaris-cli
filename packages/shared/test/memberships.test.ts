@@ -139,6 +139,7 @@ describe("plan limits", () => {
       "benefit_approvals_one",
       "benefit_agents",
       "benefit_catalog",
+      "benefit_cards",
     ]);
     expect(planLines("base")[0].values).toEqual({ accounts: 1, people: 3 });
     expect(planLines("platinum")[1]).toEqual({
@@ -150,6 +151,11 @@ describe("plan limits", () => {
       "benefit_approvals_unlimited",
       "benefit_agents_unlimited",
       "benefit_catalog_unlimited",
+      "benefit_cards_unlimited",
     ]);
+    expect(planLines("gold")[4]).toEqual({
+      key: "benefit_cards",
+      values: { count: 10 },
+    });
   });
 });

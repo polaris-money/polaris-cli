@@ -37,6 +37,17 @@ import type {
   Withdrawal,
   WithdrawRequest,
 } from "./banking";
+import type {
+  CardDetail,
+  CardEphemeralKeyResponse,
+  CardholderStatus,
+  CardRevealConfig,
+  CardsResponse,
+  CardTransactionsResponse,
+  CardWallet,
+  CreateCardRequest,
+  UpdateCardRequest,
+} from "./cards";
 import type { ConversationResponse } from "./conversations";
 import type {
   Conversion,
@@ -204,6 +215,10 @@ export const queryKeys = {
   transactionDetail: ["transaction"] as const,
   /** Prefix for an account's payment activity. */
   accountActivity: ["account-activity"] as const,
+  cards: ["cards"] as const,
+  card: (id: string) => ["cards", id] as const,
+  cardTransactions: (id: string) => ["cards", id, "transactions"] as const,
+  cardholder: ["cardholder"] as const,
 };
 
 const qs = (params: Record<string, string | null | undefined>) =>
@@ -406,6 +421,42 @@ export const queries = {
       query.state.data?.status === "converting" ? 3_000 : false,
   }),
 
+  /** The user's virtual cards and how many more their membership allows. */
+  cards: (api: Api) => ({
+    queryKey: queryKeys.cards,
+    queryFn: () => api<CardsResponse>("/api/cards"),
+  }),
+
+  /** One card, with what it can spend (polled while its allowance is sent). */
+  card: (api: Api, id: string) => ({
+    queryKey: queryKeys.card(id),
+    queryFn: () => api<CardDetail>(`/api/cards/${id}`),
+  }),
+
+  /** A card's activity, newest first (cursor pages). */
+  cardTransactions: (api: Api, id: string) => ({
+    queryKey: queryKeys.cardTransactions(id),
+    initialPageParam: null as string | null,
+    queryFn: ({ pageParam }: { pageParam: string | null }) =>
+      api<CardTransactionsResponse>(
+        `/api/cards/${id}/transactions${pageParam ? `?${qs({ cursor: pageParam })}` : ""}`,
+      ),
+    getNextPageParam: (last: CardTransactionsResponse) => last.nextCursor,
+  }),
+
+  /** Where the user is in becoming a cardholder (terms, identity check). */
+  cardholder: (api: Api) => ({
+    queryKey: queryKeys.cardholder,
+    queryFn: () => api<CardholderStatus>("/api/cards/cardholder"),
+  }),
+
+  /** Stripe.js settings to show a card's details or add it to a wallet. */
+  cardRevealConfig: (api: Api) => ({
+    queryKey: ["cards", "reveal-config"] as const,
+    queryFn: () => api<CardRevealConfig>("/api/cards/reveal-config"),
+    staleTime: 60 * 60_000,
+  }),
+
   /** Bank transfers for an account: setup, verification and bank details. */
   bankStatus: (api: Api, accountId: string) => ({
     queryKey: ["bank", accountId] as const,
@@ -589,6 +640,24 @@ async function finishPayment(
   const signatures = sign ? await signPayment(payment, sign) : null;
   if (!signatures) return payment;
   return api<Payment>(`/api/payments/${payment.id}/submit`, {
+    method: "POST",
+    body: JSON.stringify({ signatures }),
+  });
+}
+
+/** Signs and sends a card's spending allowance, if it still needs one. */
+async function approveIssuedCard(
+  api: Api,
+  card: CardDetail,
+  sign: PaymentSigner,
+): Promise<CardDetail> {
+  if (card.status !== "pending_approval" || !card.signing) return card;
+  const signatures = await signPayment(
+    { status: "awaiting_signature", signing: card.signing },
+    sign,
+  );
+  if (!signatures) return card;
+  return api<CardDetail>(`/api/cards/${card.id}/approve`, {
     method: "POST",
     body: JSON.stringify({ signatures }),
   });
@@ -1012,6 +1081,69 @@ export const mutations = {
       });
     },
     invalidates: [queryKeys.accounts, ["account"], queryKeys.allTransactions],
+  }),
+
+  /** Starts cardholder onboarding, or accepts a step's terms. */
+  advanceCardholder: (api: Api) => ({
+    mutationFn: (accept: "disclosure" | "bank_terms" | null) =>
+      api<CardholderStatus>("/api/cards/cardholder", {
+        method: "POST",
+        body: JSON.stringify(accept ? { accept } : {}),
+      }),
+    invalidates: [queryKeys.cardholder],
+  }),
+
+  /**
+   * Issues a card, then has the owner sign its spending allowance on this
+   * device. Without the signature the card exists but can't spend yet
+   * (`pending_approval`; `approveCard` finishes it later).
+   */
+  createCard: (api: Api, sign: PaymentSigner) => ({
+    mutationFn: async (req: CreateCardRequest) => {
+      const card = await api<CardDetail>("/api/cards", {
+        method: "POST",
+        body: JSON.stringify(req),
+      });
+      return approveIssuedCard(api, card, sign);
+    },
+    invalidates: [queryKeys.cards],
+  }),
+
+  /** Signs a card's pending spending allowance on this device. */
+  approveCard: (api: Api, id: string, sign: PaymentSigner) => ({
+    mutationFn: async () =>
+      approveIssuedCard(api, await api<CardDetail>(`/api/cards/${id}`), sign),
+    invalidates: [queryKeys.cards],
+  }),
+
+  /** Freezes, unfreezes, cancels or renames a card. */
+  updateCard: (api: Api, id: string) => ({
+    mutationFn: (req: UpdateCardRequest) =>
+      api<CardDetail>(`/api/cards/${id}`, {
+        method: "PATCH",
+        body: JSON.stringify(req),
+      }),
+    invalidates: [queryKeys.cards],
+  }),
+
+  /** Exchanges a Stripe.js nonce for a short-lived key to one card. */
+  cardEphemeralKey: (api: Api, id: string) => ({
+    mutationFn: (nonce: string) =>
+      api<CardEphemeralKeyResponse>(`/api/cards/${id}/ephemeral-key`, {
+        method: "POST",
+        body: JSON.stringify({ nonce }),
+      }),
+    invalidates: [],
+  }),
+
+  /** Records that the card was added to a phone wallet from Polaris. */
+  cardProvisioned: (api: Api, id: string) => ({
+    mutationFn: (wallet: CardWallet) =>
+      api<{ ok: true }>(`/api/cards/${id}/provisioned`, {
+        method: "POST",
+        body: JSON.stringify({ wallet }),
+      }),
+    invalidates: [queryKeys.card(id)],
   }),
 
   /** Turns bank transfers on for an account (whose money it is: final). */
