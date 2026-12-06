@@ -3,8 +3,13 @@ import { parseArgs } from "node:util";
 import {
   type AccountDetail,
   type AccountsResponse,
+  type AgentCardDetail,
+  type AgentCardsResponse,
   ApiError,
   ASSET_IDS,
+  CARD_FUNDINGS,
+  type CardFunding,
+  type CardRequest,
   type Checkout,
   type CheckoutQuote,
   type CheckoutRequest,
@@ -59,6 +64,10 @@ Commands:
                                 Subscriptions paid from the accounts this CLI can access
   unsubscribe <subscriptionId> [--yes]
                                 Stop a subscription renewing (usable until the paid period ends)
+  cards                         The card of each account this CLI can access, and card requests
+  card <cardId>                 One card, with what it can spend now
+  request-card --account <id> [--funding ${CARD_FUNDINGS.join("|")}] [--name <name>]
+                                Ask the account owner for a card (they finish it in the Polaris app)
   skill install [--agent claude|codex]
                                 Teach Claude Code and Codex to use this CLI (installs its SKILL.md)
   skill                         Print the SKILL.md, to install it somewhere else
@@ -100,6 +109,12 @@ const ERRORS: Record<string, string> = {
   self: "You can't pay a business you own, or one owned by this account's owner.",
   not_cancellable:
     "This subscription isn't active, so there's nothing to cancel.",
+  card_exists: "This account already has a card (one card per account).",
+  not_usd: "Cards spend from USD accounts only.",
+  cards_unavailable: "Cards aren't available for these accounts yet.",
+  invalid_funding: `--funding must be one of: ${CARD_FUNDINGS.join(", ")}.`,
+  plan_cards:
+    "The account owner has as many cards as their membership allows. They can upgrade in the Polaris app.",
 };
 
 /** "12.50 USD", or "5 EUR / month" for subscriptions. */
@@ -142,6 +157,8 @@ async function main(argv: string[]): Promise<void> {
       link: { type: "string" },
       yes: { type: "boolean", short: "y" },
       agent: { type: "string" },
+      funding: { type: "string" },
+      name: { type: "string" },
     },
   });
   const [command, arg] = positionals;
@@ -492,10 +509,84 @@ async function main(argv: string[]): Promise<void> {
       return;
     }
 
+    case "cards": {
+      const res = await api<AgentCardsResponse>("/api/cards");
+      out(res, () => {
+        if (!res.enabled)
+          return "Cards aren't available for these accounts yet.";
+        const cards = res.cards.length
+          ? table(
+              ["ID", "NAME", "LAST 4", "STATUS", "ACCOUNT", "FUNDING"],
+              res.cards.map((c) => [
+                c.id,
+                c.nickname ?? "",
+                c.last4 ?? "",
+                c.status,
+                c.accountName,
+                c.funding,
+              ]),
+            )
+          : "No cards yet. Ask for one with `polaris request-card --account <id>`.";
+        const pending = res.requests.filter((r) => r.status === "pending");
+        return pending.length
+          ? `${cards}\n\nWaiting for the account owner:\n${pending.map(describeRequest).join("\n")}`
+          : cards;
+      });
+      return;
+    }
+
+    case "card": {
+      if (!arg) throw new CliError("Usage: polaris card <cardId>");
+      const c = await api<AgentCardDetail>(
+        `/api/cards/${encodeURIComponent(arg)}`,
+      );
+      out(
+        c,
+        () =>
+          `${c.nickname ?? "Card"} •••• ${c.last4 ?? "????"} (${c.status})\nAccount: ${c.accountName} (${c.accountId}), pays with ${c.funding}\nCan spend now: ${c.available} USD`,
+      );
+      return;
+    }
+
+    case "request-card": {
+      const { account, funding, name } = values;
+      if (!account) {
+        throw new CliError(
+          `Usage: polaris request-card --account <id> [--funding ${CARD_FUNDINGS.join("|")}] [--name <name>]`,
+        );
+      }
+      if (funding && !CARD_FUNDINGS.includes(funding as CardFunding)) {
+        throw new CliError(
+          `--funding must be one of: ${CARD_FUNDINGS.join(", ")}`,
+        );
+      }
+      const r = await api<CardRequest>("/api/cards/requests", {
+        method: "POST",
+        body: JSON.stringify({
+          accountId: account,
+          ...(funding && { funding }),
+          ...(name && { nickname: name }),
+        }),
+      });
+      out(r, () => describeRequest(r));
+      return;
+    }
+
     default:
       throw new CliError(
         `Unknown command "${command}". Run \`polaris --help\`.`,
       );
+  }
+}
+
+function describeRequest(r: CardRequest): string {
+  switch (r.status) {
+    case "pending":
+      return `Requested a card for ${r.accountName} (${r.id}). The account owner finishes it in the Polaris app; check with: polaris cards`;
+    case "completed":
+      return `The card for ${r.accountName} was created: polaris card ${r.cardId}`;
+    case "dismissed":
+      return `The account owner turned down the card for ${r.accountName}.`;
   }
 }
 

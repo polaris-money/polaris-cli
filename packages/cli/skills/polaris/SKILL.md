@@ -1,6 +1,6 @@
 ---
 name: polaris
-description: Use the Polaris Money CLI (`polaris`) to check balances and transactions, send stablecoin payments, buy from businesses and manage subscriptions on the user's Polaris accounts. Use when the user asks about their Polaris money, balances or payments, or asks you to pay someone or buy something with Polaris.
+description: Use the Polaris Money CLI (`polaris`) to check balances and transactions, send stablecoin payments, buy from businesses, manage subscriptions and see or request virtual cards on the user's Polaris accounts. Use when the user asks about their Polaris money, balances or payments, or asks you to pay someone or buy something with Polaris.
 ---
 
 # Polaris Money
@@ -25,6 +25,8 @@ Always pass `--json` and read the JSON; don't parse the tables.
 | `polaris payment <paymentId> --json`                                       | Status of one payment                                             |
 | `polaris shop <handle or url> --json`                                      | A business's products and prices, or what a payment link asks for |
 | `polaris subscriptions [--account <id>] --json`                            | Subscriptions paid from these accounts                            |
+| `polaris cards --json`                                                     | Each account's card (`status`, `last4`, `accountId`) and requests |
+| `polaris card <cardId> --json`                                             | One card, with `available`: what it can spend now (USD)           |
 
 Amounts are decimal strings in the asset's units (e.g. `"12.50"`). Run `polaris --help` for the assets and networks the CLI accepts.
 
@@ -58,6 +60,12 @@ A payment's `status` tells you what happened:
 - `awaiting_signature`: the account owner must open the Polaris app to sign it.
 - `rejected` or `failed`: tell the user, with `error` if present.
 
+## Cards
+
+Each USD account has at most one virtual Visa debit card; it spends the account's money as purchases happen. You can see the card of every account you can access, but never its number or CVC.
+
+To get a card for an account that has none, tell the user, then run `polaris request-card --account <id> [--name <what it's for>] --json`. Nothing is issued yet: the account owner gets a notification and finishes it in the Polaris app. Check later with `polaris cards --json`; the request turns `completed` with a `cardId`, and the card's `status` goes from `pending_approval` to `active` once the owner approves it.
+
 ## When something is refused
 
 The CLI prints `Error: …` and exits with code 1. Common causes:
@@ -66,3 +74,4 @@ The CLI prints `Error: …` and exits with code 1. Common causes:
 - **Insufficient funds:** that asset on that network doesn't hold enough. Check other networks with `polaris balance`, or tell the user.
 - **Not found / not allowed:** the CLI wasn't given access to that account.
 - **Session expired:** ask the user to run `polaris login` again.
+- **Card exists:** that account already has its card (one per account); use it.

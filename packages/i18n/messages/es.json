@@ -466,6 +466,10 @@
     "addCard": "Añadir tarjeta",
     "used": "{used} de {limit} tarjetas",
     "usedUnlimited": "{used, plural, one {# tarjeta} other {# tarjetas}}",
+    "requestsTitle": "Solicitudes de tarjeta",
+    "requestedBy": "{agent} pidió una tarjeta para {account}",
+    "setUp": "Configurar",
+    "dismiss": "Descartar",
     "empty": "Aún no tienes tarjetas. Añade una tarjeta virtual para pagar en línea o con el móvil en tiendas.",
     "comingSoon": "Las tarjetas llegarán pronto.",
     "availability": "Tarjetas de débito Visa en USD. Aún no disponibles en la UE ni en el Reino Unido.",
@@ -487,7 +491,7 @@
     "funding_base_usdc": "USDC en Base",
     "nickname": "Nombre (opcional)",
     "nicknamePlaceholder": "Compras en línea",
-    "taken": "Esta cuenta ya tiene una tarjeta que paga con este token.",
+    "taken": "Esta cuenta ya tiene una tarjeta. Cada cuenta tiene una.",
     "create": "Crear tarjeta",
     "signHint": "Aprobarás la tarjeta en este dispositivo para que pueda gastar desde esta cuenta.",
     "startTitle": "Hazte titular de tarjeta",
@@ -552,7 +556,7 @@
     "manualStep3": "Introduce los datos de la tarjeta. {wallet} puede enviarte un código para confirmar que eres tú.",
     "openWallet": "Abrir {wallet}",
     "disclosure": "The Prepaid Debit Visa Card (the “Card”) is issued by Lead Bank pursuant to licensing by Visa U.S.A. Inc. and may be used everywhere Visa is accepted. Must be 18 or older to apply. Fees may apply. See Cardholder Agreement and Polaris website for more details.\n\nBridge Ventures LLC (“Bridge”) is not a bank. Bridge is a financial technology company and is the Program Manager responsible for managing and operating the Card on behalf of Lead Bank. Polaris is not a bank. Polaris is a financial technology company and is the Platform Provider responsible for the application, access, and management of/for the card.",
-    "error_card_exists": "Esta cuenta ya tiene una tarjeta que paga con este token.",
+    "error_card_exists": "Esta cuenta ya tiene una tarjeta. Cada cuenta tiene una.",
     "error_cardholder_not_ready": "Primero termina de hacerte titular de tarjeta.",
     "error_cards_unavailable": "Las tarjetas no están disponibles ahora. Inténtalo más tarde.",
     "error_card_rejected": "Nuestro socio de tarjetas no pudo completarlo. Inténtalo de nuevo o contacta con soporte.",
@@ -671,7 +675,8 @@
     "membership_renews_soon": "Tu plan {tier} se renueva el {date} ({amount})",
     "membership_renewal_failed": "No se pudo renovar tu plan {tier}. Lo intentaremos de nuevo el {date}.",
     "membership_not_renewed": "No se pudo renovar tu plan {tier} y termina el {date}",
-    "rewards_redeemed": "{amount} en recompensas llegaron a {text}"
+    "rewards_redeemed": "{amount} en recompensas llegaron a {text}",
+    "card_requested": "{text} te pidió una nueva tarjeta virtual"
   },
   "PayLink": {
     "pay": "Pagar a {name}",

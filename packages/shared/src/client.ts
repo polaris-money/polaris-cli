@@ -1136,6 +1136,15 @@ export const mutations = {
     invalidates: [],
   }),
 
+  /** Turns down an AI agent's card request. */
+  dismissCardRequest: (api: Api) => ({
+    mutationFn: (id: string) =>
+      api<{ ok: true }>(`/api/cards/requests/${id}/dismiss`, {
+        method: "POST",
+      }),
+    invalidates: [queryKeys.cards],
+  }),
+
   /** Records that the card was added to a phone wallet from Polaris. */
   cardProvisioned: (api: Api, id: string) => ({
     mutationFn: (wallet: CardWallet) =>

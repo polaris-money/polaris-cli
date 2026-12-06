@@ -466,6 +466,10 @@
     "addCard": "Adicionar cartão",
     "used": "{used} de {limit} cartões",
     "usedUnlimited": "{used, plural, one {# cartão} other {# cartões}}",
+    "requestsTitle": "Pedidos de cartão",
+    "requestedBy": "{agent} pediu um cartão para {account}",
+    "setUp": "Configurar",
+    "dismiss": "Dispensar",
     "empty": "Nenhum cartão ainda. Adicione um cartão virtual para pagar online ou com o celular nas lojas.",
     "comingSoon": "Os cartões estão chegando em breve.",
     "availability": "Cartões de débito Visa em USD. Ainda não disponíveis na UE nem no Reino Unido.",
@@ -487,7 +491,7 @@
     "funding_base_usdc": "USDC na Base",
     "nickname": "Nome (opcional)",
     "nicknamePlaceholder": "Compras online",
-    "taken": "Esta conta já tem um cartão que paga com este token.",
+    "taken": "Esta conta já tem um cartão. Cada conta tem um.",
     "create": "Criar cartão",
     "signHint": "Você vai aprovar o cartão neste dispositivo para que ele possa usar o saldo desta conta.",
     "startTitle": "Torne-se titular de cartão",
@@ -552,7 +556,7 @@
     "manualStep3": "Digite os dados do cartão. A {wallet} pode enviar um código para confirmar que é você.",
     "openWallet": "Abrir {wallet}",
     "disclosure": "The Prepaid Debit Visa Card (the “Card”) is issued by Lead Bank pursuant to licensing by Visa U.S.A. Inc. and may be used everywhere Visa is accepted. Must be 18 or older to apply. Fees may apply. See Cardholder Agreement and Polaris website for more details.\n\nBridge Ventures LLC (“Bridge”) is not a bank. Bridge is a financial technology company and is the Program Manager responsible for managing and operating the Card on behalf of Lead Bank. Polaris is not a bank. Polaris is a financial technology company and is the Platform Provider responsible for the application, access, and management of/for the card.",
-    "error_card_exists": "Esta conta já tem um cartão que paga com este token.",
+    "error_card_exists": "Esta conta já tem um cartão. Cada conta tem um.",
     "error_cardholder_not_ready": "Conclua seu cadastro de titular primeiro.",
     "error_cards_unavailable": "Os cartões não estão disponíveis agora. Tente mais tarde.",
     "error_card_rejected": "Nosso parceiro de cartões não conseguiu concluir isso. Tente de novo ou fale com o suporte.",
@@ -671,7 +675,8 @@
     "membership_renews_soon": "Seu plano {tier} renova em {date} ({amount})",
     "membership_renewal_failed": "Não foi possível renovar seu plano {tier}. Vamos tentar de novo em {date}.",
     "membership_not_renewed": "Não foi possível renovar seu plano {tier}, que termina em {date}",
-    "rewards_redeemed": "{amount} em recompensas chegaram em {text}"
+    "rewards_redeemed": "{amount} em recompensas chegaram em {text}",
+    "card_requested": "{text} pediu um novo cartão virtual para você"
   },
   "PayLink": {
     "pay": "Pagar {name}",

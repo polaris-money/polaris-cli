@@ -29,6 +29,9 @@ polaris buy --account <id> --business <handle> --product <id> [--price <id>] [--
 polaris buy --account <id> --link <url> [--amount <n>] [--yes]
 polaris subscriptions [--account <id>]
 polaris unsubscribe <subscriptionId> [--yes]
+polaris cards                     The card of each account, and card requests
+polaris card <cardId>             One card, with what it can spend now
+polaris request-card --account <id> [--funding tempo_ousd|base_usdc] [--name <name>]
 polaris skill install [--agent claude|codex]
 polaris skill                     Print the SKILL.md
 ```
@@ -38,6 +41,10 @@ Add `--json` to any command for machine-readable output. Payments above the limi
 ### Buying from a business
 
 `polaris shop acme` lists what the business sells, with product and price IDs. `polaris buy` shows the amount (and, for subscriptions, when it renews) and asks before paying. Subscriptions are charged again every period from the same account, within the CLI's limits, until you run `polaris unsubscribe` or cancel them in the app. A cancelled subscription stays usable until the end of the period already paid.
+
+### Cards
+
+Each USD account can have one virtual Visa debit card, which spends from the account as purchases happen. The CLI sees the card of every account it can access. `polaris request-card` asks the account owner for a card on an account that has none: they get a notification and finish it in the Polaris app (an identity check the first time, then approving the card on their device). The CLI never sees card numbers.
 
 ## Use it as an agent skill
 

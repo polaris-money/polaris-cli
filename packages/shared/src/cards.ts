@@ -8,7 +8,8 @@ import type { PaymentSigning } from "./payments";
  * user's USD accounts just in time, through an allowance the owner signs once
  * (an ERC-20 `approve` to Bridge's spender).
  *
- * Personal cards only for now: the cardholder is the signed-in user.
+ * One card per account: it's the account's card, held by its owner (personal
+ * cards only for now), and AI agents added to the account can use it.
  */
 
 /** Where a card's spending comes from: a token on a network of the account. */
@@ -64,8 +65,39 @@ export interface CardDetail extends CardSummary {
   provisioned: { apple: boolean; google: boolean };
 }
 
+/**
+ * An AI agent asking for a card: the user finishes it in the app (the first
+ * time, terms and an identity check; always, signing the card's allowance on
+ * their device). Agents can't issue cards on their own.
+ */
+export type CardRequestStatus = "pending" | "completed" | "dismissed";
+
+export interface CardRequest {
+  id: string;
+  agentId: string;
+  agentName: string;
+  accountId: string;
+  accountName: string;
+  funding: CardFunding;
+  nickname: string | null;
+  status: CardRequestStatus;
+  /** The card it became (`completed`). */
+  cardId: string | null;
+  createdAt: string;
+}
+
+/** POST /api/cards/requests (AI agents). */
+export interface RequestCardRequest {
+  accountId: string;
+  /** Default: the first funding option available. */
+  funding?: CardFunding;
+  nickname?: string;
+}
+
 export interface CardsResponse {
   cards: CardSummary[];
+  /** Agents' requests still waiting for the user. */
+  requests: CardRequest[];
   /** Open cards (not canceled) vs. what the membership allows (null = no limit). */
   used: number;
   limit: number | null;
@@ -142,6 +174,25 @@ export interface CreateCardRequest {
   accountId: string;
   funding: CardFunding;
   nickname?: string;
+  /** The agent request this fulfils, if any. */
+  requestId?: string;
+}
+
+/**
+ * What AI agents see (CLI, MCP): the card of each account the agent was
+ * added to (an account has at most one open card), without anything used to
+ * show or provision card details.
+ */
+export type AgentCard = Omit<CardSummary, "providerId">;
+export type AgentCardDetail = AgentCard & { available: string };
+
+export interface AgentCardsResponse {
+  cards: AgentCard[];
+  /** This agent's recent requests, newest first. */
+  requests: CardRequest[];
+  enabled: boolean;
+  /** Funding options a requested card can use. */
+  fundings: CardFunding[];
 }
 
 /** PATCH /api/cards/{id} */

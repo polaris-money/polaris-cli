@@ -466,6 +466,10 @@
     "addCard": "Add card",
     "used": "{used} of {limit} cards",
     "usedUnlimited": "{used, plural, one {# card} other {# cards}}",
+    "requestsTitle": "Card requests",
+    "requestedBy": "{agent} asked for a card for {account}",
+    "setUp": "Set up",
+    "dismiss": "Dismiss",
     "empty": "No cards yet. Add a virtual card to pay online, or with your phone in stores.",
     "comingSoon": "Cards are coming soon.",
     "availability": "Visa debit cards in USD. Not available in the EU or UK yet.",
@@ -487,7 +491,7 @@
     "funding_base_usdc": "USDC on Base",
     "nickname": "Name (optional)",
     "nicknamePlaceholder": "Online shopping",
-    "taken": "This account already has a card that pays with this token.",
+    "taken": "This account already has a card. Each account has one.",
     "create": "Create card",
     "signHint": "You'll approve the card on this device so it can spend from this account.",
     "startTitle": "Become a cardholder",
@@ -552,7 +556,7 @@
     "manualStep3": "Enter the card details. {wallet} may send you a code to confirm it's you.",
     "openWallet": "Open {wallet}",
     "disclosure": "The Prepaid Debit Visa Card (the “Card”) is issued by Lead Bank pursuant to licensing by Visa U.S.A. Inc. and may be used everywhere Visa is accepted. Must be 18 or older to apply. Fees may apply. See Cardholder Agreement and Polaris website for more details.\n\nBridge Ventures LLC (“Bridge”) is not a bank. Bridge is a financial technology company and is the Program Manager responsible for managing and operating the Card on behalf of Lead Bank. Polaris is not a bank. Polaris is a financial technology company and is the Platform Provider responsible for the application, access, and management of/for the card.",
-    "error_card_exists": "This account already has a card that pays with this token.",
+    "error_card_exists": "This account already has a card. Each account has one.",
     "error_cardholder_not_ready": "Finish becoming a cardholder first.",
     "error_cards_unavailable": "Cards aren't available right now. Try again later.",
     "error_card_rejected": "Our card partner couldn't complete that. Try again, or contact support.",
@@ -671,7 +675,8 @@
     "membership_renews_soon": "Your {tier} membership renews on {date} ({amount})",
     "membership_renewal_failed": "Couldn't renew your {tier} membership. We'll try again on {date}.",
     "membership_not_renewed": "Your {tier} membership couldn't be renewed and ends on {date}",
-    "rewards_redeemed": "{amount} in rewards arrived in {text}"
+    "rewards_redeemed": "{amount} in rewards arrived in {text}",
+    "card_requested": "{text} asked you for a new virtual card"
   },
   "PayLink": {
     "pay": "Pay {name}",

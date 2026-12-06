@@ -50,7 +50,9 @@ export type NotificationType =
   /** The user earned a referral reward (`amount`) thanks to `actor`. */
   | "referral_reward"
   /** Redeemed rewards (`amount`) arrived in the user's account (`text`). */
-  | "rewards_redeemed";
+  | "rewards_redeemed"
+  /** An AI agent (`text`: its name) asked for a virtual card. */
+  | "card_requested";
 
 /** Notification types that are also emailed. */
 export const EMAILED_NOTIFICATIONS: readonly NotificationType[] = [
@@ -129,6 +131,7 @@ export function notificationAppPath(n: {
     return "/profile";
   }
   if (type.startsWith("membership_")) return "/membership";
+  if (type === "card_requested") return "/cards";
   if (n.actorUsername) return `/payments/@${n.actorUsername}`;
   return "/notifications";
 }

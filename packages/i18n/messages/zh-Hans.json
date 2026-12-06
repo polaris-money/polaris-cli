@@ -466,6 +466,10 @@
     "addCard": "添加卡片",
     "used": "{used} / {limit} 张卡",
     "usedUnlimited": "{used} 张卡",
+    "requestsTitle": "开卡请求",
+    "requestedBy": "{agent} 请求为 {account} 开一张卡",
+    "setUp": "设置",
+    "dismiss": "忽略",
     "empty": "还没有卡片。添加一张虚拟卡，即可在线支付，或在门店用手机付款。",
     "comingSoon": "卡片功能即将推出。",
     "availability": "美元 Visa 借记卡。暂不支持欧盟和英国。",
@@ -487,7 +491,7 @@
     "funding_base_usdc": "Base 上的 USDC",
     "nickname": "名称（可选）",
     "nicknamePlaceholder": "网购",
-    "taken": "该账户已有一张使用此代币支付的卡。",
+    "taken": "该账户已有一张卡。每个账户只能有一张卡。",
     "create": "创建卡片",
     "signHint": "你需要在本设备上授权，卡片才能从该账户扣款。",
     "startTitle": "成为持卡人",
@@ -552,7 +556,7 @@
     "manualStep3": "输入卡片信息。{wallet}可能会发送验证码确认是你本人。",
     "openWallet": "打开{wallet}",
     "disclosure": "The Prepaid Debit Visa Card (the “Card”) is issued by Lead Bank pursuant to licensing by Visa U.S.A. Inc. and may be used everywhere Visa is accepted. Must be 18 or older to apply. Fees may apply. See Cardholder Agreement and Polaris website for more details.\n\nBridge Ventures LLC (“Bridge”) is not a bank. Bridge is a financial technology company and is the Program Manager responsible for managing and operating the Card on behalf of Lead Bank. Polaris is not a bank. Polaris is a financial technology company and is the Platform Provider responsible for the application, access, and management of/for the card.",
-    "error_card_exists": "该账户已有一张使用此代币支付的卡。",
+    "error_card_exists": "该账户已有一张卡。每个账户只能有一张卡。",
     "error_cardholder_not_ready": "请先完成持卡人注册。",
     "error_cards_unavailable": "卡片功能暂不可用，请稍后再试。",
     "error_card_rejected": "发卡合作伙伴无法完成此操作。请重试或联系客服。",
@@ -671,7 +675,8 @@
     "membership_renews_soon": "你的 {tier} 会员将于 {date} 续订（{amount}）",
     "membership_renewal_failed": "无法续订你的 {tier} 会员，我们将于 {date} 重试。",
     "membership_not_renewed": "你的 {tier} 会员无法续订，将于 {date} 到期",
-    "rewards_redeemed": "{amount} 奖励已到账 {text}"
+    "rewards_redeemed": "{amount} 奖励已到账 {text}",
+    "card_requested": "{text} 请求你开一张新的虚拟卡"
   },
   "PayLink": {
     "pay": "向 {name} 付款",

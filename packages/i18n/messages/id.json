@@ -466,6 +466,10 @@
     "addCard": "Tambah kartu",
     "used": "{used} dari {limit} kartu",
     "usedUnlimited": "{used} kartu",
+    "requestsTitle": "Permintaan kartu",
+    "requestedBy": "{agent} meminta kartu untuk {account}",
+    "setUp": "Siapkan",
+    "dismiss": "Abaikan",
     "empty": "Belum ada kartu. Tambahkan kartu virtual untuk membayar online, atau dengan ponsel di toko.",
     "comingSoon": "Kartu segera hadir.",
     "availability": "Kartu debit Visa dalam USD. Belum tersedia di UE atau Inggris.",
@@ -487,7 +491,7 @@
     "funding_base_usdc": "USDC di Base",
     "nickname": "Nama (opsional)",
     "nicknamePlaceholder": "Belanja online",
-    "taken": "Akun ini sudah punya kartu yang membayar dengan token ini.",
+    "taken": "Akun ini sudah punya kartu. Setiap akun punya satu kartu.",
     "create": "Buat kartu",
     "signHint": "Anda akan menyetujui kartu di perangkat ini agar bisa memakai saldo akun ini.",
     "startTitle": "Jadi pemegang kartu",
@@ -552,7 +556,7 @@
     "manualStep3": "Masukkan detail kartu. {wallet} mungkin mengirim kode untuk memastikan itu Anda.",
     "openWallet": "Buka {wallet}",
     "disclosure": "The Prepaid Debit Visa Card (the “Card”) is issued by Lead Bank pursuant to licensing by Visa U.S.A. Inc. and may be used everywhere Visa is accepted. Must be 18 or older to apply. Fees may apply. See Cardholder Agreement and Polaris website for more details.\n\nBridge Ventures LLC (“Bridge”) is not a bank. Bridge is a financial technology company and is the Program Manager responsible for managing and operating the Card on behalf of Lead Bank. Polaris is not a bank. Polaris is a financial technology company and is the Platform Provider responsible for the application, access, and management of/for the card.",
-    "error_card_exists": "Akun ini sudah punya kartu yang membayar dengan token ini.",
+    "error_card_exists": "Akun ini sudah punya kartu. Setiap akun punya satu kartu.",
     "error_cardholder_not_ready": "Selesaikan pendaftaran pemegang kartu terlebih dahulu.",
     "error_cards_unavailable": "Kartu tidak tersedia saat ini. Coba lagi nanti.",
     "error_card_rejected": "Mitra kartu kami tidak dapat menyelesaikannya. Coba lagi, atau hubungi dukungan.",
@@ -671,7 +675,8 @@
     "membership_renews_soon": "Keanggotaan {tier} Anda diperpanjang pada {date} ({amount})",
     "membership_renewal_failed": "Keanggotaan {tier} Anda tidak dapat diperpanjang. Kami akan mencoba lagi pada {date}.",
     "membership_not_renewed": "Keanggotaan {tier} Anda tidak dapat diperpanjang dan berakhir pada {date}",
-    "rewards_redeemed": "{amount} hadiah sudah masuk ke {text}"
+    "rewards_redeemed": "{amount} hadiah sudah masuk ke {text}",
+    "card_requested": "{text} meminta kartu virtual baru untuk Anda"
   },
   "PayLink": {
     "pay": "Bayar {name}",
