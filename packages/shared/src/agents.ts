@@ -102,6 +102,8 @@ export interface AuthorizeResponse {
 
 /** Public base URL paths used by the MCP server and CLI. */
 export const MCP_PATH = "/api/mcp";
+/** The read-only MCP server (no tools that move money), for stores that require it. */
+export const MCP_READONLY_PATH = `${MCP_PATH}/readonly`;
 
 /** The CLI on npm. */
 export const CLI_PACKAGE = "@polarismoney/cli";
