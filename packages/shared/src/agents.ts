@@ -105,6 +105,16 @@ export const MCP_PATH = "/api/mcp";
 /** The read-only MCP server (no tools that move money), for stores that require it. */
 export const MCP_READONLY_PATH = `${MCP_PATH}/readonly`;
 
+/**
+ * The two MCP servers: full access (can also pay, buy, manage subscriptions
+ * and request cards, within the user's limits) and read-only (only looks;
+ * the one listed in Claude's and ChatGPT's directories).
+ */
+export const MCP_ACCESS = ["full", "readonly"] as const;
+export type McpAccess = (typeof MCP_ACCESS)[number];
+export const mcpPath = (access: McpAccess) =>
+  access === "readonly" ? MCP_READONLY_PATH : MCP_PATH;
+
 /** The CLI on npm. */
 export const CLI_PACKAGE = "@polarismoney/cli";
 
