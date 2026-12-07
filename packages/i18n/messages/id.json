@@ -243,6 +243,7 @@
     "codexMcpHint": "Tambahkan server, lalu masuk:",
     "cliTitle": "Atau gunakan CLI sebagai skill",
     "cliHint": "Pasang CLI Polaris, masuk, lalu pasang skill-nya agar {agent} tahu cara memakainya:",
+    "skillsCliHint": "Atau pasang skill-nya untuk agen apa pun dengan CLI skills:",
     "accounts": "Akun",
     "noAccounts": "Agen ini tidak terhubung ke akun mana pun.",
     "perTransaction": "Maks. {amount} per pembayaran",

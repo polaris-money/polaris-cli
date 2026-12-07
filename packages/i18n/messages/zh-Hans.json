@@ -243,6 +243,7 @@
     "codexMcpHint": "添加服务器，然后登录：",
     "cliTitle": "或者把 CLI 作为 skill 使用",
     "cliHint": "安装 Polaris CLI 并登录，然后安装它的 skill，让 {agent} 知道如何使用它：",
+    "skillsCliHint": "或者用 skills CLI 为任意代理安装这个 skill：",
     "accounts": "账户",
     "noAccounts": "此代理未连接任何账户。",
     "perTransaction": "每笔最多 {amount}",

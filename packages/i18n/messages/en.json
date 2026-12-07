@@ -243,6 +243,7 @@
     "codexMcpHint": "Add the server, then sign in:",
     "cliTitle": "Or use the CLI as a skill",
     "cliHint": "Install the Polaris CLI, sign in, then install its skill so {agent} knows how to use it:",
+    "skillsCliHint": "Or install the skill for any agent with the skills CLI:",
     "accounts": "Accounts",
     "noAccounts": "This agent isn't connected to any accounts.",
     "perTransaction": "Max {amount} per payment",
