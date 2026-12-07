@@ -154,7 +154,19 @@
     "asset": "Ativo",
     "network": "Rede",
     "shareMessage": "Oi!\nPor favor, me envie {asset} usando os dados abaixo:\n\nAtivo: {asset}\nRede: {network}\nEndereço: {address}",
-    "warning": "Envie apenas {asset} na rede {network} para este endereço. Outros ativos ou redes podem ser perdidos."
+    "warning": "Envie apenas {asset} na rede {network} para este endereço. Outros ativos ou redes podem ser perdidos.",
+    "cardTitle": "Pagar com cartão",
+    "cardHint": "Pague pela MoonPay com cartão (ou Apple Pay ou Google Pay, quando disponíveis) e o dinheiro chega nesta conta em USDC, geralmente em poucos minutos. A MoonPay pode pedir que você verifique sua identidade. Indisponível em Nova York.",
+    "cardAmount": "Valor ({currency})",
+    "cardAmountHint": "Mínimo de {min}. Você também pode escolher o valor na MoonPay.",
+    "cardAmountPlaceholder": "Escolher na MoonPay",
+    "cardFees": "A MoonPay cobra a própria taxa, mostrada antes do pagamento (cerca de 4,5% no cartão). A Polaris não cobra taxa.",
+    "cardContinue": "Continuar na MoonPay",
+    "cardOpenedTitle": "Conclua o pagamento na MoonPay",
+    "cardOpenedHint": "Quando a MoonPay enviar o dinheiro, ele aparece na atividade desta conta.",
+    "cardAgain": "Começar de novo",
+    "cardError": "Não foi possível abrir a MoonPay. Tente novamente.",
+    "cardErrorTooSmall": "O mínimo é {min}."
   },
   "Receive": {
     "title": "Receber",
@@ -194,7 +206,8 @@
     "polarisRewards": "Recompensas Polaris",
     "earnDeposit": "Movido para o Render",
     "earnWithdraw": "Do Render",
-    "earnReward": "Recompensa do Render"
+    "earnReward": "Recompensa do Render",
+    "cardPurchase": "MoonPay (cartão)"
   },
   "Profile": {
     "title": "Perfil",
@@ -587,7 +600,8 @@
     "errorNoBusiness": "Configure primeiro o perfil da sua empresa.",
     "errorExpired": "Não foi confirmado a tempo. Tente novamente.",
     "errorFrozen": "Seu perfil está suspenso, então você não pode mover dinheiro agora.",
-    "errorGeneric": "Algo deu errado. Tente novamente."
+    "errorGeneric": "Algo deu errado. Tente novamente.",
+    "tabCard": "Cartão"
   },
   "Cards": {
     "title": "Cartões",

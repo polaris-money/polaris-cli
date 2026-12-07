@@ -19,6 +19,7 @@ export * from "./memberships";
 export * from "./merchants";
 export * from "./money";
 export * from "./notifications";
+export * from "./onramp";
 export * from "./payments";
 export * from "./qr";
 export * from "./referrals";

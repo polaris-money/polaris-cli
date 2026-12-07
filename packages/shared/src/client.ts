@@ -99,6 +99,7 @@ import type {
   RegisterPushTokenRequest,
   UnreadCountResponse,
 } from "./notifications";
+import type { OnrampSession, OnrampStatus } from "./onramp";
 import {
   base64ToBytes,
   type OwnerSignatureRequest,
@@ -485,6 +486,14 @@ export const queries = {
   bankStatus: (api: Api, accountId: string) => ({
     queryKey: ["bank", accountId] as const,
     queryFn: () => api<BankStatus>(`/api/accounts/${accountId}/bank`),
+  }),
+
+  /** Card purchases (MoonPay) for an account: available, and the minimum. */
+  onrampStatus: (api: Api, accountId: string | undefined) => ({
+    queryKey: ["onramp", accountId ?? ""] as const,
+    queryFn: () => api<OnrampStatus>(`/api/accounts/${accountId}/onramp`),
+    enabled: Boolean(accountId),
+    staleTime: 5 * 60_000,
   }),
 
   /** The owner's bank accounts to withdraw to. */
@@ -1231,6 +1240,19 @@ export const mutations = {
       api<BankVerifyResponse>(`/api/accounts/${accountId}/bank/verify`, {
         method: "POST",
         body: JSON.stringify({ redirectUri }),
+      }),
+    invalidates: [],
+  }),
+
+  /**
+   * Starts a card purchase: a signed MoonPay checkout URL, bound to this
+   * device's IP address, to open right away.
+   */
+  startOnramp: (api: Api, accountId: string) => ({
+    mutationFn: (amount: number | null) =>
+      api<OnrampSession>(`/api/accounts/${accountId}/onramp`, {
+        method: "POST",
+        body: JSON.stringify({ amount }),
       }),
     invalidates: [],
   }),

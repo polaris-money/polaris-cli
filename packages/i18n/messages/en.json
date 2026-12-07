@@ -154,7 +154,19 @@
     "asset": "Asset",
     "network": "Network",
     "shareMessage": "Hey!\nPlease send me {asset} using the details below:\n\nAsset: {asset}\nNetwork: {network}\nAddress: {address}",
-    "warning": "Only send {asset} on {network} to this address. Other assets or networks may be lost."
+    "warning": "Only send {asset} on {network} to this address. Other assets or networks may be lost.",
+    "cardTitle": "Pay by card",
+    "cardHint": "Pay through MoonPay by card (or Apple Pay or Google Pay, where available) and the money arrives in this account as USDC, usually within minutes. MoonPay may ask you to verify your identity. Not available in New York.",
+    "cardAmount": "Amount ({currency})",
+    "cardAmountHint": "Minimum {min}. You can also choose the amount on MoonPay.",
+    "cardAmountPlaceholder": "Choose on MoonPay",
+    "cardFees": "MoonPay charges its own fee, shown before you pay (about 4.5% by card). Polaris adds no fee.",
+    "cardContinue": "Continue to MoonPay",
+    "cardOpenedTitle": "Finish paying on MoonPay",
+    "cardOpenedHint": "Once MoonPay sends the money, it appears in this account's activity.",
+    "cardAgain": "Start again",
+    "cardError": "Couldn't open MoonPay. Try again.",
+    "cardErrorTooSmall": "The minimum is {min}."
   },
   "Receive": {
     "title": "Receive",
@@ -194,7 +206,8 @@
     "polarisRewards": "Polaris rewards",
     "earnDeposit": "Moved to Earn",
     "earnWithdraw": "From Earn",
-    "earnReward": "Earn reward"
+    "earnReward": "Earn reward",
+    "cardPurchase": "MoonPay (card)"
   },
   "Profile": {
     "title": "Profile",
@@ -587,7 +600,8 @@
     "errorNoBusiness": "Set up your business profile first.",
     "errorExpired": "This wasn't confirmed in time. Please try again.",
     "errorFrozen": "Your profile is on hold, so you can't move money right now.",
-    "errorGeneric": "Something went wrong. Please try again."
+    "errorGeneric": "Something went wrong. Please try again.",
+    "tabCard": "Card"
   },
   "Cards": {
     "title": "Cards",

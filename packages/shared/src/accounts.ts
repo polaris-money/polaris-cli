@@ -7,6 +7,7 @@ import type {
   WalletFamily,
 } from "./assets";
 import type { PlanLimits } from "./memberships";
+import type { TransactionOnramp } from "./onramp";
 import type { PublicUser } from "./users";
 
 export const ROLES = ["owner", "admin", "member", "viewer"] as const;
@@ -210,6 +211,8 @@ export interface Transaction {
    * bank gives it) and withdrawals (the bank account).
    */
   counterpartyBank: { name: string; last4: string | null } | null;
+  /** A card purchase (MoonPay) that brought the money in. */
+  onramp: TransactionOnramp | null;
   note: string | null;
   /** Empty until the payment is broadcast. */
   txHash: string;

@@ -154,7 +154,19 @@
     "asset": "资产",
     "network": "网络",
     "shareMessage": "你好！\n请按以下信息向我发送 {asset}：\n\n资产：{asset}\n网络：{network}\n地址：{address}",
-    "warning": "请仅通过 {network} 向此地址发送 {asset}，其他资产或网络可能导致资金丢失。"
+    "warning": "请仅通过 {network} 向此地址发送 {asset}，其他资产或网络可能导致资金丢失。",
+    "cardTitle": "银行卡付款",
+    "cardHint": "通过 MoonPay 使用银行卡（或在可用时使用 Apple Pay、Google Pay）付款，资金将以 USDC 形式存入此账户，通常几分钟内到账。MoonPay 可能会要求你验证身份。纽约州不可用。",
+    "cardAmount": "金额（{currency}）",
+    "cardAmountHint": "最低 {min}。你也可以在 MoonPay 上选择金额。",
+    "cardAmountPlaceholder": "在 MoonPay 上选择",
+    "cardFees": "MoonPay 会收取自己的费用，付款前会显示（银行卡约 4.5%）。Polaris 不收取费用。",
+    "cardContinue": "前往 MoonPay",
+    "cardOpenedTitle": "在 MoonPay 上完成付款",
+    "cardOpenedHint": "MoonPay 发出资金后，它会显示在此账户的动态中。",
+    "cardAgain": "重新开始",
+    "cardError": "无法打开 MoonPay，请重试。",
+    "cardErrorTooSmall": "最低金额为 {min}。"
   },
   "Receive": {
     "title": "收款",
@@ -194,7 +206,8 @@
     "polarisRewards": "Polaris 奖励",
     "earnDeposit": "转入「赚取」",
     "earnWithdraw": "来自「赚取」",
-    "earnReward": "「赚取」奖励"
+    "earnReward": "「赚取」奖励",
+    "cardPurchase": "MoonPay（银行卡）"
   },
   "Profile": {
     "title": "个人资料",
@@ -587,7 +600,8 @@
     "errorNoBusiness": "请先设置你的企业资料。",
     "errorExpired": "未能及时确认。请重试。",
     "errorFrozen": "你的个人资料已被暂停，暂时无法转移资金。",
-    "errorGeneric": "出了点问题。请重试。"
+    "errorGeneric": "出了点问题。请重试。",
+    "tabCard": "银行卡"
   },
   "Cards": {
     "title": "卡片",

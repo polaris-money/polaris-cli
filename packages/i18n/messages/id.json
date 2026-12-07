@@ -154,7 +154,19 @@
     "asset": "Aset",
     "network": "Jaringan",
     "shareMessage": "Hai!\nTolong kirimkan saya {asset} dengan detail berikut:\n\nAset: {asset}\nJaringan: {network}\nAlamat: {address}",
-    "warning": "Hanya kirim {asset} di {network} ke alamat ini. Aset atau jaringan lain bisa hilang."
+    "warning": "Hanya kirim {asset} di {network} ke alamat ini. Aset atau jaringan lain bisa hilang.",
+    "cardTitle": "Bayar dengan kartu",
+    "cardHint": "Bayar lewat MoonPay dengan kartu (atau Apple Pay atau Google Pay, jika tersedia) dan uangnya masuk ke akun ini sebagai USDC, biasanya dalam beberapa menit. MoonPay mungkin meminta Anda memverifikasi identitas. Tidak tersedia di New York.",
+    "cardAmount": "Jumlah ({currency})",
+    "cardAmountHint": "Minimum {min}. Anda juga bisa memilih jumlahnya di MoonPay.",
+    "cardAmountPlaceholder": "Pilih di MoonPay",
+    "cardFees": "MoonPay mengenakan biayanya sendiri, yang ditampilkan sebelum Anda membayar (sekitar 4,5% dengan kartu). Polaris tidak menambahkan biaya.",
+    "cardContinue": "Lanjut ke MoonPay",
+    "cardOpenedTitle": "Selesaikan pembayaran di MoonPay",
+    "cardOpenedHint": "Setelah MoonPay mengirim uangnya, uang itu muncul di aktivitas akun ini.",
+    "cardAgain": "Mulai lagi",
+    "cardError": "Tidak dapat membuka MoonPay. Coba lagi.",
+    "cardErrorTooSmall": "Minimumnya {min}."
   },
   "Receive": {
     "title": "Terima",
@@ -194,7 +206,8 @@
     "polarisRewards": "Hadiah Polaris",
     "earnDeposit": "Dipindahkan ke Hasil",
     "earnWithdraw": "Dari Hasil",
-    "earnReward": "Hadiah Hasil"
+    "earnReward": "Hadiah Hasil",
+    "cardPurchase": "MoonPay (kartu)"
   },
   "Profile": {
     "title": "Profil",
@@ -587,7 +600,8 @@
     "errorNoBusiness": "Siapkan profil bisnis Anda terlebih dahulu.",
     "errorExpired": "Tidak dikonfirmasi tepat waktu. Silakan coba lagi.",
     "errorFrozen": "Profil Anda sedang ditangguhkan, jadi Anda tidak dapat memindahkan uang saat ini.",
-    "errorGeneric": "Terjadi kesalahan. Silakan coba lagi."
+    "errorGeneric": "Terjadi kesalahan. Silakan coba lagi.",
+    "tabCard": "Kartu"
   },
   "Cards": {
     "title": "Kartu",
