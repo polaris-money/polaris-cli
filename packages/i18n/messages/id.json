@@ -13,7 +13,7 @@
     "recentTransactions": "Transaksi terbaru",
     "noTransactions": "Belum ada transaksi. Tambah dana untuk memulai.",
     "version": "Versi {version} ({build})",
-    "updateId": "pembaruan {id}",
+    "update": "pembaruan {date}",
     "runtime": "runtime {id}",
     "updateReady": "Pembaruan siap · Mulai ulang",
     "updateAvailable": "Pembaruan tersedia · Unduh"

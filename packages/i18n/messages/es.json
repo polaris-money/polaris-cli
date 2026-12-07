@@ -13,7 +13,7 @@
     "recentTransactions": "Transacciones recientes",
     "noTransactions": "Aún no hay transacciones. Añade dinero para empezar.",
     "version": "Versión {version} ({build})",
-    "updateId": "actualización {id}",
+    "update": "actualización {date}",
     "runtime": "runtime {id}",
     "updateReady": "Actualización lista · Reiniciar",
     "updateAvailable": "Actualización disponible · Descargar"

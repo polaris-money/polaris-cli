@@ -109,6 +109,9 @@ export const CLI_PACKAGE = "@polarismoney/cli";
 /** The CLI's public repo, which also holds its agent skill (`npx skills add`). */
 export const CLI_REPO = "polaris-money/polaris-cli";
 
+/** Installs the CLI's SKILL.md for any agent the skills CLI (skills.sh) supports. */
+export const SKILLS_ADD_COMMAND = `npx skills add ${CLI_REPO}`;
+
 /** Where people connect Polaris, as shown in Settings › AI agents. */
 export type AgentClient = "claude" | "chatgpt" | "claude_code" | "codex";
 export const AGENT_CLIENTS: AgentClient[] = [
@@ -125,8 +128,6 @@ export function agentCommands(mcpUrl: string) {
     login: "polaris login",
     skill: (agent: "claude" | "codex") =>
       `polaris skill install --agent ${agent}`,
-    /** The skills CLI (skills.sh) installs the same SKILL.md for any agent. */
-    skillsAdd: `npx skills add ${CLI_REPO}`,
     claudeCodeMcp: `claude mcp add --transport http polaris ${mcpUrl}`,
     codexMcp: `codex mcp add polaris --url ${mcpUrl}`,
     codexLogin: "codex mcp login polaris",

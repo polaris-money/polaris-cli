@@ -13,7 +13,7 @@
     "recentTransactions": "Recent transactions",
     "noTransactions": "No transactions yet. Add money to get started.",
     "version": "Version {version} ({build})",
-    "updateId": "update {id}",
+    "update": "update {date}",
     "runtime": "runtime {id}",
     "updateReady": "Update ready · Restart",
     "updateAvailable": "Update available · Get it"

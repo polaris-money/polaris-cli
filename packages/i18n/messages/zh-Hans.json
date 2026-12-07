@@ -13,7 +13,7 @@
     "recentTransactions": "最近交易",
     "noTransactions": "暂无交易。充值即可开始。",
     "version": "版本 {version}（{build}）",
-    "updateId": "更新 {id}",
+    "update": "更新 {date}",
     "runtime": "运行时 {id}",
     "updateReady": "更新已就绪 · 重启",
     "updateAvailable": "有可用更新 · 下载"
