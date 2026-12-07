@@ -10,6 +10,7 @@ export * from "./cards";
 export * from "./client";
 export * from "./conversations";
 export * from "./conversions";
+export * from "./earn";
 export * from "./evm";
 export * from "./fees";
 export * from "./format";

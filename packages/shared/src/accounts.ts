@@ -134,6 +134,8 @@ export interface AccountSummary {
   /** Total in the account's currency (decimal string). */
   balance: string;
   usdValue: string;
+  /** What the account holds in Earn (USD, decimal; "0" when none). */
+  earnUsd: string;
   kind: AccountKind;
   /** Agent accounts: their agent. */
   agent: AgentAccountInfo | null;
@@ -189,6 +191,8 @@ export interface Transaction {
   counterpartyUser: PublicUser | null;
   /** Rewards redeemed from Polaris (the other side is Polaris). */
   reward: boolean;
+  /** Money moved into or out of Earn, or an Earn reward claimed. */
+  earn: "deposit" | "withdraw" | "reward" | null;
   /** The business paid, for merchant payments (payer side). */
   counterpartyMerchant: {
     id: string;

@@ -56,6 +56,12 @@ import type {
   ConvertRequest,
 } from "./conversions";
 import type {
+  EarnAction,
+  EarnActionKind,
+  EarnAmountRequest,
+  EarnOverview,
+} from "./earn";
+import type {
   AcceptInviteResponse,
   InvitePreview,
   InviteResult,
@@ -221,6 +227,8 @@ export const queryKeys = {
   card: (id: string) => ["cards", id] as const,
   cardTransactions: (id: string) => ["cards", id, "transactions"] as const,
   cardholder: ["cardholder"] as const,
+  earn: ["earn"] as const,
+  earnAction: (id: string) => ["earn", "action", id] as const,
 };
 
 const qs = (params: Record<string, string | null | undefined>) =>
@@ -421,6 +429,20 @@ export const queries = {
     queryFn: () => api<Conversion>(`/api/conversions/${id}`),
     refetchInterval: (query: { state: { data?: Conversion } }) =>
       query.state.data?.status === "converting" ? 3_000 : false,
+  }),
+
+  /** Earn: the vault, the user's positions and what they've earned. */
+  earn: (api: Api) => ({
+    queryKey: queryKeys.earn,
+    queryFn: () => api<EarnOverview>("/api/earn"),
+  }),
+
+  /** An Earn deposit, withdrawal or claim, polled until it settles. */
+  earnAction: (api: Api, id: string) => ({
+    queryKey: queryKeys.earnAction(id),
+    queryFn: () => api<EarnAction>(`/api/earn/actions/${id}`),
+    refetchInterval: (query: { state: { data?: EarnAction } }) =>
+      query.state.data?.status === "pending" ? 3_000 : false,
   }),
 
   /** The user's virtual cards and how many more their membership allows. */
@@ -1083,6 +1105,42 @@ export const mutations = {
       });
     },
     invalidates: [queryKeys.accounts, ["account"], queryKeys.allTransactions],
+  }),
+
+  /** Opts into Earn (accepting its terms). */
+  earnOptIn: (api: Api) => ({
+    mutationFn: () => api<EarnOverview>("/api/earn/opt-in", { method: "POST" }),
+    invalidates: [queryKeys.earn],
+  }),
+
+  /**
+   * Moves money into Earn, back out, or claims rewards, for one account: the
+   * owner signs it on this device, then Polaris submits it.
+   */
+  earn: (
+    api: Api,
+    accountId: string,
+    kind: EarnActionKind,
+    sign: PaymentSigner,
+  ) => ({
+    mutationFn: async (req: EarnAmountRequest = {}) => {
+      const action = await api<EarnAction>(
+        `/api/accounts/${accountId}/earn/${kind}`,
+        { method: "POST", body: JSON.stringify(req) },
+      );
+      const signatures = await signPayment(action, sign);
+      if (!signatures) return action;
+      return api<EarnAction>(`/api/earn/actions/${action.id}/submit`, {
+        method: "POST",
+        body: JSON.stringify({ signatures }),
+      });
+    },
+    invalidates: [
+      queryKeys.earn,
+      queryKeys.accounts,
+      ["account"],
+      queryKeys.allTransactions,
+    ],
   }),
 
   /** Starts cardholder onboarding, or accepts a step's terms. */
