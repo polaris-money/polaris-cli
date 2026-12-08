@@ -44,8 +44,10 @@ import type {
   CardRevealConfig,
   CardsResponse,
   CardTransactionsResponse,
+  CardWaitlist,
   CardWallet,
   CreateCardRequest,
+  JoinCardWaitlistRequest,
   UpdateCardRequest,
 } from "./cards";
 import type { ConversationResponse } from "./conversations";
@@ -228,6 +230,7 @@ export const queryKeys = {
   card: (id: string) => ["cards", id] as const,
   cardTransactions: (id: string) => ["cards", id, "transactions"] as const,
   cardholder: ["cardholder"] as const,
+  cardWaitlist: ["cardWaitlist"] as const,
   earn: ["earn"] as const,
   earnAction: (id: string) => ["earn", "action", id] as const,
 };
@@ -467,6 +470,12 @@ export const queries = {
         `/api/cards/${id}/transactions${pageParam ? `?${qs({ cursor: pageParam })}` : ""}`,
       ),
     getNextPageParam: (last: CardTransactionsResponse) => last.nextCursor,
+  }),
+
+  /** Whether the user joined the cards waitlist (while cards aren't offered). */
+  cardWaitlist: (api: Api) => ({
+    queryKey: queryKeys.cardWaitlist,
+    queryFn: () => api<CardWaitlist>("/api/cards/waitlist"),
   }),
 
   /** Where the user is in becoming a cardholder (terms, identity check). */
@@ -1150,6 +1159,16 @@ export const mutations = {
       ["account"],
       queryKeys.allTransactions,
     ],
+  }),
+
+  /** Joins the cards waitlist, or updates the country or note. */
+  joinCardWaitlist: (api: Api) => ({
+    mutationFn: (req: JoinCardWaitlistRequest) =>
+      api<CardWaitlist>("/api/cards/waitlist", {
+        method: "POST",
+        body: JSON.stringify(req),
+      }),
+    invalidates: [queryKeys.cardWaitlist],
   }),
 
   /** Starts cardholder onboarding, or accepts a step's terms. */

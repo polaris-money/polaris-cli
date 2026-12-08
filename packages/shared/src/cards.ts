@@ -230,3 +230,24 @@ export interface CardProvisionedRequest {
 }
 
 export const CARD_NICKNAME_MAX = 40;
+
+/**
+ * The cards waitlist, while cards aren't offered (`CardsResponse.enabled`
+ * false). GET /api/cards/waitlist; POST it with a JoinCardWaitlistRequest to
+ * join, or to change the country or note.
+ */
+export interface CardWaitlist {
+  joined: boolean;
+  /** Country of residence (ISO alpha-2), once joined. */
+  country: string | null;
+  note: string | null;
+  /** Where the request seems to come from (IP country), to preselect. */
+  suggestedCountry: string | null;
+}
+
+export interface JoinCardWaitlistRequest {
+  country: string;
+  note?: string | null;
+}
+
+export const CARD_WAITLIST_NOTE_MAX = 500;
