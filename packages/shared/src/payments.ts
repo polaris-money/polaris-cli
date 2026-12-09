@@ -459,6 +459,7 @@ export function sendErrorKey(
 export const DELEGATED_TRANSFER_MAX: Record<AssetId, string> = {
   usdc: "10000",
   usdt: "10000",
+  usdt0: "10000",
   ousd: "10000",
   eurc: "10000",
   wbtc: "0.25",

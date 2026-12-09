@@ -9,6 +9,7 @@ export type Currency = (typeof CURRENCIES)[number];
 export const ASSET_IDS = [
   "usdc",
   "usdt",
+  "usdt0",
   "ousd",
   "eurc",
   "eth",
@@ -37,6 +38,13 @@ export const ASSETS: Record<AssetId, AssetInfo> = {
     id: "usdt",
     symbol: "USDT",
     name: "Tether USD",
+    currency: "USD",
+    stablecoin: true,
+  },
+  usdt0: {
+    id: "usdt0",
+    symbol: "USDT0",
+    name: "USDT0",
     currency: "USD",
     stablecoin: true,
   },
@@ -167,6 +175,13 @@ const MAINNET: ModeRegistry = {
       asset: "eurc",
       network: "tempo",
       address: "0x20c0000000000000000000001621e21F71CF12fb",
+      decimals: 6,
+    },
+    // Tether's omnichain USDT (LayerZero OFT) as a TIP-20. No testnet deployment.
+    {
+      asset: "usdt0",
+      network: "tempo",
+      address: "0x20C00000000000000000000014f22CA97301EB73",
       decimals: 6,
     },
     {
