@@ -78,11 +78,6 @@ export interface EarnPosition {
    * can be moved into oUSD on Tempo first (free, same currency).
    */
   elsewhere: string;
-  /**
-   * The part of `elsewhere` on networks other than Tempo: what "Move to
-   * Tempo" can bring over. "0" when all the account's USD is on Tempo.
-   */
-  otherNetworks: string;
 }
 
 export type EarnStatus =

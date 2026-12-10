@@ -519,7 +519,7 @@
     "errorNothingToClaim": "Ainda não há recompensas para resgatar.",
     "errorGeneric": "Algo deu errado. Tente de novo.",
     "elsewhere": "{amount} em outros tokens ou redes",
-    "moveToTempo": "Mover para Tempo"
+    "convertToOusd": "Converter para oUSD"
   },
   "Bank": {
     "tabBank": "Transferência bancária",

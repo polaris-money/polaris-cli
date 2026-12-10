@@ -519,7 +519,7 @@
     "errorNothingToClaim": "There are no rewards to claim yet.",
     "errorGeneric": "Something went wrong. Try again.",
     "elsewhere": "{amount} on other tokens or chains",
-    "moveToTempo": "Move to Tempo"
+    "convertToOusd": "Convert to oUSD"
   },
   "Bank": {
     "tabBank": "Bank transfer",

@@ -519,7 +519,7 @@
     "errorNothingToClaim": "暂时没有可领取的奖励。",
     "errorGeneric": "出了点问题，请重试。",
     "elsewhere": "其他代币或网络上有 {amount}",
-    "moveToTempo": "转移到 Tempo"
+    "convertToOusd": "转换为 oUSD"
   },
   "Bank": {
     "tabBank": "银行转账",

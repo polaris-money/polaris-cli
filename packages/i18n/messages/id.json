@@ -519,7 +519,7 @@
     "errorNothingToClaim": "Belum ada hadiah untuk diklaim.",
     "errorGeneric": "Terjadi kesalahan. Coba lagi.",
     "elsewhere": "{amount} di token atau jaringan lain",
-    "moveToTempo": "Pindahkan ke Tempo"
+    "convertToOusd": "Konversi ke oUSD"
   },
   "Bank": {
     "tabBank": "Transfer bank",
