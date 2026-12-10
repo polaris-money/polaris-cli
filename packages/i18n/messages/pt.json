@@ -409,7 +409,7 @@
   },
   "Convert": {
     "action": "Mover",
-    "title": "Mover entre contas",
+    "title": "Mover dinheiro",
     "from": "De",
     "to": "Para",
     "chooseAccount": "Escolha para onde vai",
@@ -443,7 +443,14 @@
     "errorTooSmall": "Este valor é pequeno demais para mover.",
     "errorExpired": "Não foi confirmado a tempo. Tente novamente.",
     "errorFrozen": "Seu perfil está suspenso, então você não pode mover dinheiro agora.",
-    "errorGeneric": "Algo deu errado. Tente novamente."
+    "errorGeneric": "Algo deu errado. Tente novamente.",
+    "tokenOn": "{token} na {network}",
+    "noFee": "Sem taxa da Polaris quando a moeda não muda.",
+    "payWith": "Pagar com",
+    "anyCurrency": "Qualquer {currency}",
+    "arrivesAs": "Chega como",
+    "bestRoute": "{currency}, melhor rota",
+    "summaryWithin": "{amount} movidos dentro de {account}"
   },
   "Earn": {
     "title": "Render",
@@ -508,7 +515,9 @@
     "errorFrozen": "Seu perfil está suspenso, então você não pode movimentar dinheiro agora.",
     "errorOptIn": "Aceite primeiro os termos do Render.",
     "errorNothingToClaim": "Ainda não há recompensas para resgatar.",
-    "errorGeneric": "Algo deu errado. Tente de novo."
+    "errorGeneric": "Algo deu errado. Tente de novo.",
+    "elsewhere": "{amount} em outros tokens ou redes",
+    "moveToTempo": "Mover para Tempo"
   },
   "Bank": {
     "tabBank": "Transferência bancária",

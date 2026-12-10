@@ -409,7 +409,7 @@
   },
   "Convert": {
     "action": "Pindahkan",
-    "title": "Pindahkan antar rekening",
+    "title": "Pindahkan uang",
     "from": "Dari",
     "to": "Ke",
     "chooseAccount": "Pilih tujuannya",
@@ -443,7 +443,14 @@
     "errorTooSmall": "Jumlah ini terlalu kecil untuk dipindahkan.",
     "errorExpired": "Tidak dikonfirmasi tepat waktu. Silakan coba lagi.",
     "errorFrozen": "Profil Anda sedang ditangguhkan, jadi Anda tidak dapat memindahkan uang saat ini.",
-    "errorGeneric": "Terjadi kesalahan. Coba lagi."
+    "errorGeneric": "Terjadi kesalahan. Coba lagi.",
+    "tokenOn": "{token} di {network}",
+    "noFee": "Tanpa biaya Polaris jika mata uangnya tetap sama.",
+    "payWith": "Bayar dengan",
+    "anyCurrency": "{currency} apa saja",
+    "arrivesAs": "Diterima sebagai",
+    "bestRoute": "{currency}, rute terbaik",
+    "summaryWithin": "{amount} dipindahkan di dalam {account}"
   },
   "Earn": {
     "title": "Hasil",
@@ -508,7 +515,9 @@
     "errorFrozen": "Profil Anda sedang ditangguhkan, jadi Anda tidak bisa memindahkan uang sekarang.",
     "errorOptIn": "Terima ketentuan Hasil terlebih dahulu.",
     "errorNothingToClaim": "Belum ada hadiah untuk diklaim.",
-    "errorGeneric": "Terjadi kesalahan. Coba lagi."
+    "errorGeneric": "Terjadi kesalahan. Coba lagi.",
+    "elsewhere": "{amount} di token atau jaringan lain",
+    "moveToTempo": "Pindahkan ke Tempo"
   },
   "Bank": {
     "tabBank": "Transfer bank",

@@ -5,6 +5,7 @@ import {
   type Currency,
   type NetworkId,
   type NetworkMode,
+  type TokenDeployment,
   tokensForCurrency,
 } from "./assets";
 import { compareDecimals, divDecimals, isDecimal } from "./money";
@@ -19,7 +20,11 @@ import type { PaymentSigning } from "./payments";
  * signs on their device) and the result lands in the other account's wallet.
  */
 
-/** Polaris's fee on a conversion, in basis points of the amount converted. */
+/**
+ * Polaris's fee on a conversion, in basis points of the amount converted.
+ * Only when the currency changes: moving between tokens or chains of one
+ * currency (USDC on Base → oUSD on Tempo) is free.
+ */
 export const CONVERSION_FEE_BPS = 50;
 
 /**
@@ -48,7 +53,21 @@ export function conversionNetworks(
 export const conversionFee = (raw: bigint) =>
   (raw * BigInt(CONVERSION_FEE_BPS) + 5_000n) / 10_000n;
 
-/** A currency someone can convert into from an account, for the picker. */
+/**
+ * The tokens a move into `currency` can land as (e.g. oUSD on Tempo, USDC on
+ * Base), best network first.
+ */
+export function moveDestinations(
+  mode: NetworkMode,
+  currency: Currency,
+): TokenDeployment[] {
+  const tokens = tokensForCurrency(mode, currency);
+  return CONVERSION_NETWORKS[mode].flatMap((n) =>
+    tokens.filter((t) => t.network === n),
+  );
+}
+
+/** A currency someone can move into from an account, for the picker. */
 export interface ConversionTarget {
   currency: Currency;
   /** Their own accounts in that currency (empty: suggest creating one). */
@@ -58,21 +77,31 @@ export interface ConversionTarget {
 }
 
 /**
- * Every other currency, with the caller's own accounts in it: the ones they
- * have no account for are shown disabled, with a prompt to open one.
+ * The account's own currency first (between its tokens and chains, into any
+ * of the caller's accounts in it, this one included), then every other
+ * currency, with the caller's accounts in it: the ones they have no account
+ * for are shown disabled, with a prompt to open one.
  */
 export function conversionTargets(
   mode: NetworkMode,
   from: AccountSummary,
   accounts: AccountSummary[],
 ): ConversionTarget[] {
-  return CURRENCIES.filter((c) => c !== from.currency).map((currency) => ({
-    currency,
-    accounts: accounts.filter(
-      (a) => a.currency === currency && a.role === "owner",
-    ),
-    networks: conversionNetworks(mode, from.currency, currency),
-  }));
+  const own = moveDestinations(mode, from.currency);
+  return [from.currency, ...CURRENCIES.filter((c) => c !== from.currency)].map(
+    (currency) => ({
+      currency,
+      accounts: accounts.filter(
+        (a) => a.currency === currency && a.role === "owner",
+      ),
+      networks:
+        currency === from.currency
+          ? own.length > 1
+            ? [...new Set(own.map((t) => t.network))]
+            : []
+          : conversionNetworks(mode, from.currency, currency),
+    }),
+  );
 }
 
 /** Body of POST /api/accounts/{id}/convert/quote. */
@@ -83,11 +112,19 @@ export interface ConversionQuoteRequest {
   /** Omitted: Tempo when it can, else the best network holding funds. */
   network?: NetworkId;
   /**
-   * Converts this asset, held outside the account's currency (one of its
-   * `otherBalances`), instead of the account's currency. Needs `network`.
-   * `toAccountId` may then be the same account: into its own currency.
+   * Moves this asset (on `network`, required with it) instead of whatever
+   * the account holds in its currency: one of its balances, or one of its
+   * `otherBalances` (outside its currency, e.g. ETH in a USD account).
    */
   fromAsset?: AssetId;
+  /**
+   * The token and network it lands as (both or neither), possibly another
+   * chain: e.g. USDC on Base → oUSD on Tempo. Omitted: the destination
+   * account's currency on the source's network. Required within one
+   * currency, where `toAccountId` may be the same account.
+   */
+  toAsset?: AssetId;
+  toNetwork?: NetworkId;
 }
 
 /** Body of POST /api/accounts/{id}/convert. */
@@ -114,7 +151,10 @@ export interface ConversionQuote {
   toAccountId: string;
   fromCurrency: Currency;
   toCurrency: Currency;
+  /** Where the swap runs (the source's network). */
   network: NetworkId;
+  /** Where it lands: another network makes it a cross-chain move. */
+  toNetwork: NetworkId;
   networks: ConversionNetworkOption[];
   fromAsset: AssetId;
   toAsset: AssetId;
@@ -144,6 +184,7 @@ export interface Conversion {
   fromAsset: AssetId;
   toAsset: AssetId;
   network: NetworkId;
+  toNetwork: NetworkId;
   amount: string;
   /** Estimated when it was made. */
   estimatedReceive: string;

@@ -67,6 +67,11 @@ export interface EarnPosition {
   rewards: EarnReward[];
   /** oUSD in the account that can be moved in. */
   available: string;
+  /**
+   * USD the account holds in other tokens or chains (e.g. USDC on Base): it
+   * can be moved into oUSD on Tempo first (free, same currency).
+   */
+  elsewhere: string;
 }
 
 export type EarnStatus =
@@ -91,6 +96,7 @@ export interface EarnOverview {
     earned: string;
     unclaimed: string;
     available: string;
+    elsewhere: string;
   };
   /** When the figures were read (server clock, ISO). */
   asOf: string;

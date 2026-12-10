@@ -409,7 +409,7 @@
   },
   "Convert": {
     "action": "Move",
-    "title": "Move between accounts",
+    "title": "Move money",
     "from": "From",
     "to": "To",
     "chooseAccount": "Choose where it goes",
@@ -443,7 +443,14 @@
     "errorTooSmall": "This amount is too small to move.",
     "errorExpired": "This wasn't confirmed in time. Please try again.",
     "errorFrozen": "Your profile is on hold, so you can't move money right now.",
-    "errorGeneric": "Something went wrong. Try again."
+    "errorGeneric": "Something went wrong. Try again.",
+    "tokenOn": "{token} on {network}",
+    "noFee": "No Polaris fee when the currency stays the same.",
+    "payWith": "Pay with",
+    "anyCurrency": "Any {currency}",
+    "arrivesAs": "Arrives as",
+    "bestRoute": "{currency}, best route",
+    "summaryWithin": "{amount} moved within {account}"
   },
   "Earn": {
     "title": "Earn",
@@ -508,7 +515,9 @@
     "errorFrozen": "Your profile is on hold, so you can't move money right now.",
     "errorOptIn": "Accept the Earn terms first.",
     "errorNothingToClaim": "There are no rewards to claim yet.",
-    "errorGeneric": "Something went wrong. Try again."
+    "errorGeneric": "Something went wrong. Try again.",
+    "elsewhere": "{amount} on other tokens or chains",
+    "moveToTempo": "Move to Tempo"
   },
   "Bank": {
     "tabBank": "Bank transfer",

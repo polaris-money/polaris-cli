@@ -409,7 +409,7 @@
   },
   "Convert": {
     "action": "转移",
-    "title": "账户间转移",
+    "title": "转移资金",
     "from": "从",
     "to": "到",
     "chooseAccount": "选择转入账户",
@@ -443,7 +443,14 @@
     "errorTooSmall": "金额太小，无法转移。",
     "errorExpired": "未能及时确认。请重试。",
     "errorFrozen": "你的个人资料已被暂停，暂时无法转移资金。",
-    "errorGeneric": "出了点问题。请重试。"
+    "errorGeneric": "出了点问题。请重试。",
+    "tokenOn": "{network} 上的 {token}",
+    "noFee": "币种不变时，Polaris 不收取费用。",
+    "payWith": "支付方式",
+    "anyCurrency": "任意 {currency}",
+    "arrivesAs": "到账形式",
+    "bestRoute": "{currency}，最佳路线",
+    "summaryWithin": "{amount} 已在 {account} 内转移"
   },
   "Earn": {
     "title": "赚取",
@@ -508,7 +515,9 @@
     "errorFrozen": "你的资料已被暂停，暂时无法转移资金。",
     "errorOptIn": "请先接受「赚取」条款。",
     "errorNothingToClaim": "暂时没有可领取的奖励。",
-    "errorGeneric": "出了点问题，请重试。"
+    "errorGeneric": "出了点问题，请重试。",
+    "elsewhere": "其他代币或网络上有 {amount}",
+    "moveToTempo": "转移到 Tempo"
   },
   "Bank": {
     "tabBank": "银行转账",
