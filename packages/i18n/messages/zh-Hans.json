@@ -287,7 +287,9 @@
     "monthlyLimit": "每月上限（{currency}）",
     "optional": "可选",
     "save": "保存",
-    "failed": "出了点问题，请重试。"
+    "failed": "出了点问题，请重试。",
+    "addToClaude": "添加到 Claude",
+    "addToClaudeHint": "从 Claude 目录安装 Polaris 插件。或者自行添加："
   },
   "AgentAccount": {
     "title": "代理",
@@ -1327,7 +1329,9 @@
     "snap_reference": "订单 {reference}",
     "snap_approval": "向供应商付款 {amount}",
     "close_title": "几分钟即可开户。",
-    "close_body": "免费开户，无月费。从网页开始，或下载应用。"
+    "close_body": "免费开户，无月费。从网页开始，或下载应用。",
+    "addToClaude": "添加到 Claude",
+    "addToClaude_note": "我们在 Claude 目录中的插件。只读：Claude 只能查看你共享的账户，绝不会转移资金。"
   },
   "DeleteAccount": {
     "title": "删除账户",

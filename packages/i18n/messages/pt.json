@@ -287,7 +287,9 @@
     "monthlyLimit": "Máx. por mês ({currency})",
     "optional": "Opcional",
     "save": "Salvar",
-    "failed": "Algo deu errado. Tente novamente."
+    "failed": "Algo deu errado. Tente novamente.",
+    "addToClaude": "Adicionar ao Claude",
+    "addToClaudeHint": "Instala o plugin da Polaris pelo diretório do Claude. Ou adicione você mesmo:"
   },
   "AgentAccount": {
     "title": "Agente",
@@ -1327,7 +1329,9 @@
     "snap_reference": "Pedido {reference}",
     "snap_approval": "Pagamento de {amount} a um fornecedor",
     "close_title": "Abra uma conta em poucos minutos.",
-    "close_body": "Abertura grátis, sem mensalidade. Comece pela web ou baixe o app."
+    "close_body": "Abertura grátis, sem mensalidade. Comece pela web ou baixe o app.",
+    "addToClaude": "Adicionar ao Claude",
+    "addToClaude_note": "Nosso plugin no diretório do Claude. Somente leitura: o Claude vê as contas que você compartilha e nunca movimenta dinheiro."
   },
   "DeleteAccount": {
     "title": "Excluir conta",

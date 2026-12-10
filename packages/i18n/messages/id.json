@@ -287,7 +287,9 @@
     "monthlyLimit": "Maks. per bulan ({currency})",
     "optional": "Opsional",
     "save": "Simpan",
-    "failed": "Terjadi kesalahan. Coba lagi."
+    "failed": "Terjadi kesalahan. Coba lagi.",
+    "addToClaude": "Tambahkan ke Claude",
+    "addToClaudeHint": "Memasang plugin Polaris dari direktori Claude. Atau tambahkan sendiri:"
   },
   "AgentAccount": {
     "title": "Agen",
@@ -1327,7 +1329,9 @@
     "snap_reference": "Pesanan {reference}",
     "snap_approval": "Pembayaran {amount} ke pemasok",
     "close_title": "Buka akun dalam beberapa menit.",
-    "close_body": "Gratis dibuka, tanpa biaya bulanan. Mulai di web atau unduh aplikasinya."
+    "close_body": "Gratis dibuka, tanpa biaya bulanan. Mulai di web atau unduh aplikasinya.",
+    "addToClaude": "Tambahkan ke Claude",
+    "addToClaude_note": "Plugin kami di direktori Claude. Hanya baca: Claude melihat akun yang Anda bagikan dan tidak pernah memindahkan uang."
   },
   "DeleteAccount": {
     "title": "Hapus akun",

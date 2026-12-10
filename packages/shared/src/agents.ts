@@ -115,6 +115,10 @@ export type McpAccess = (typeof MCP_ACCESS)[number];
 export const mcpPath = (access: McpAccess) =>
   access === "readonly" ? MCP_READONLY_PATH : MCP_PATH;
 
+/** The Polaris plugin in Claude's directory (read-only server + skill). */
+export const CLAUDE_PLUGIN_URL =
+  "https://claude.ai/plugins/id/c316410c-b484-4675-b8d7-604bcbf9c136%40anthropic-plugin-directory";
+
 /** The CLI on npm. */
 export const CLI_PACKAGE = "@polarismoney/cli";
 
