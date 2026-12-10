@@ -1496,7 +1496,7 @@
     "referred_by": "Indicado por @{name}"
   },
   "AccountState": {
-    "test_banner": "Modo de teste: redes de teste, sem dinheiro real",
+    "test_banner": "Modo de teste: Tempo Moderato e outras redes de teste, sem dinheiro real",
     "frozen_title": "Sua conta está congelada",
     "frozen_body": "Você pode ver seus saldos e receber dinheiro, mas envios e pagamentos estão pausados. Fale com {email} se precisar de ajuda.",
     "banned_title": "Esta conta está suspensa",

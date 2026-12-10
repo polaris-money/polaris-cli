@@ -1496,7 +1496,7 @@
     "referred_by": "邀请人：@{name}"
   },
   "AccountState": {
-    "test_banner": "测试模式：测试网络，非真实资金",
+    "test_banner": "测试模式：Tempo Moderato 等测试网络，非真实资金",
     "frozen_title": "你的账户已被冻结",
     "frozen_body": "你可以查看余额和收款，但转账和付款已暂停。如需帮助，请联系 {email}。",
     "banned_title": "此账户已被停用",

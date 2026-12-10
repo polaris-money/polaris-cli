@@ -1496,7 +1496,7 @@
     "referred_by": "Direferensikan oleh @{name}"
   },
   "AccountState": {
-    "test_banner": "Mode uji: jaringan uji, bukan uang sungguhan",
+    "test_banner": "Mode uji: Tempo Moderato dan jaringan uji lainnya, bukan uang sungguhan",
     "frozen_title": "Akunmu dibekukan",
     "frozen_body": "Kamu bisa melihat saldo dan menerima uang, tetapi pengiriman dan pembayaran dijeda. Hubungi {email} untuk bantuan.",
     "banned_title": "Akun ini ditangguhkan",

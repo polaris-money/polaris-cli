@@ -1496,7 +1496,7 @@
     "referred_by": "Referred by @{name}"
   },
   "AccountState": {
-    "test_banner": "Test mode: test networks, no real money",
+    "test_banner": "Test mode: Tempo Moderato and other test networks, no real money",
     "frozen_title": "Your account is frozen",
     "frozen_body": "You can see your balances and receive money, but sending and paying are paused. Contact {email} for help.",
     "banned_title": "This account is suspended",
