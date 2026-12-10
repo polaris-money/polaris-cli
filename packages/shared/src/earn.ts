@@ -1,4 +1,10 @@
 import type { AssetId, NetworkId, NetworkMode } from "./assets";
+import {
+  addDecimals,
+  compareDecimals,
+  mulDecimals,
+  roundDecimal,
+} from "./money";
 import type { PaymentSigning } from "./payments";
 
 /**
@@ -226,4 +232,68 @@ export function earnErrorKey(
     default:
       return "errorGeneric";
   }
+}
+
+/**
+ * A starting point for Earn's estimate between on-chain updates: what an
+ * account had earned and had in the vault (USD), and when (ISO).
+ */
+export interface EarnAccrual {
+  earned: string;
+  inVault: string;
+  at: string;
+}
+
+/**
+ * Earn's figures between on-chain updates. The vault's yield is mostly
+ * rewards, which the chain reports only from time to time, so reading it
+ * alone would restart "earned so far" near zero on every visit. Each account
+ * keeps a starting point (what it had earned and had in the vault, and when;
+ * first, its last deposit or withdrawal) and earns from it at today's rate.
+ * The point moves on when the chain reports more than the estimate, or when
+ * the amount in the vault changes (new money earns only from then on).
+ * Returns the position to show and, when it moved, the new point to save.
+ */
+export function accrue(
+  position: EarnPosition,
+  start: EarnAccrual | null,
+  lastChange: Date | null,
+  apyBps: number,
+  now: Date,
+): { position: EarnPosition; next: EarnAccrual | null } {
+  if (!start && compareDecimals(position.inVault, "0") <= 0) {
+    return { position, next: null };
+  }
+  const from: EarnAccrual = start ?? {
+    earned: position.earned,
+    inVault: position.inVault,
+    at: (lastChange ?? now).toISOString(),
+  };
+  const growth = simulatedGrowth(
+    from.inVault,
+    apyBps,
+    now.getTime() - Date.parse(from.at),
+  );
+  const estimate = roundDecimal(addDecimals(from.earned, growth.toFixed(6)), 6);
+  const caughtUp = compareDecimals(position.earned, estimate) >= 0;
+  const earned = caughtUp ? position.earned : estimate;
+  const moved = from.inVault !== position.inVault;
+  const next =
+    caughtUp || moved
+      ? { earned, inVault: position.inVault, at: now.toISOString() }
+      : start
+        ? null
+        : from;
+  return {
+    position: {
+      ...position,
+      earned,
+      // The estimate beyond what the chain reports shows in the total too.
+      value: roundDecimal(
+        addDecimals(position.value, earned, mulDecimals(position.earned, "-1")),
+        6,
+      ),
+    },
+    next,
+  };
 }
