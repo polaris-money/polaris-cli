@@ -491,7 +491,6 @@
     "depositTitle": "Tambah ke Hasil",
     "withdrawTitle": "Tarik dari Hasil",
     "amount": "Jumlah",
-    "max": "Maks",
     "availableToAdd": "Tersedia: {amount}",
     "availableToWithdraw": "Di Hasil: {amount}",
     "onlyOusd": "Untuk saat ini, hanya oUSD di Tempo yang bisa masuk ke Hasil.",

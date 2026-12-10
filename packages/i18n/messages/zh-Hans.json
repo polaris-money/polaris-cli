@@ -491,7 +491,6 @@
     "depositTitle": "存入「赚取」",
     "withdrawTitle": "从「赚取」取出",
     "amount": "金额",
-    "max": "最大",
     "availableToAdd": "可用：{amount}",
     "availableToWithdraw": "「赚取」中：{amount}",
     "onlyOusd": "目前只有 Tempo 上的 oUSD 可以存入「赚取」。",

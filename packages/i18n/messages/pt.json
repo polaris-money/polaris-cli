@@ -491,7 +491,6 @@
     "depositTitle": "Adicionar ao Render",
     "withdrawTitle": "Resgatar do Render",
     "amount": "Valor",
-    "max": "Máx.",
     "availableToAdd": "Disponível: {amount}",
     "availableToWithdraw": "No Render: {amount}",
     "onlyOusd": "Por enquanto, só oUSD na Tempo pode ir para o Render.",

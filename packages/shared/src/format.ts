@@ -108,7 +108,7 @@ export function amountDecimals(currency: Currency): number {
 }
 
 /** Shortcut shares of a balance offered next to an amount field. */
-export const AMOUNT_SHARES = [0, 25, 50, 100] as const;
+export const AMOUNT_SHARES = [25, 50, 75, 100] as const;
 
 /**
  * `percent` of `balance`, rounded down to `decimals` places, as amount-field

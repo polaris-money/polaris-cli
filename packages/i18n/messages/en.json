@@ -491,7 +491,6 @@
     "depositTitle": "Add to Earn",
     "withdrawTitle": "Withdraw from Earn",
     "amount": "Amount",
-    "max": "Max",
     "availableToAdd": "Available: {amount}",
     "availableToWithdraw": "In Earn: {amount}",
     "onlyOusd": "For now, only oUSD on Tempo can go into Earn.",

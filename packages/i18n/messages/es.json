@@ -491,7 +491,6 @@
     "depositTitle": "Añadir a Rendimientos",
     "withdrawTitle": "Retirar de Rendimientos",
     "amount": "Importe",
-    "max": "Máx.",
     "availableToAdd": "Disponible: {amount}",
     "availableToWithdraw": "En Rendimientos: {amount}",
     "onlyOusd": "Por ahora, solo oUSD en Tempo puede ir a Rendimientos.",
