@@ -113,7 +113,10 @@
     "confirmRemove": "Remove",
     "confirmRevoke": "Cancel invite",
     "keep": "Keep",
-    "removeFailed": "Couldn't update the team. Try again."
+    "removeFailed": "Couldn't update the team. Try again.",
+    "otherAssets": "Other assets",
+    "otherAssetsHint": "Sent to this address but not in {currency}, so they aren't part of the balance.",
+    "otherAssetsConvert": "Convert them to {currency} to use them."
   },
   "Invite": {
     "title": "Invite team member",
@@ -176,7 +179,8 @@
     "usernameHint": "Others can pay you with your username @{username}.",
     "modeLink": "Payment link",
     "modeAddress": "Wallet address",
-    "linkHint": "Anyone can scan this with their phone camera to pay you."
+    "linkHint": "Anyone can scan this with their phone camera to pay you.",
+    "onlyAssets": "Only {assets} on {network} count toward this {currency} account. Anything else sent here shows under Other assets."
   },
   "Payments": {
     "title": "Payments",
@@ -1662,5 +1666,12 @@
     "read": "Read the comparison",
     "all": "All comparisons",
     "note": "We checked {name}'s public information ({site}) on {date}. Products, prices and availability change, so check {site} for the latest. {name} is a trademark of its owner, and Polaris Money isn't affiliated with it."
+  },
+  "ConvertAsset": {
+    "title": "Convert {asset}",
+    "youConvert": "You convert",
+    "confirm": "Convert to {currency}",
+    "retry": "Try again",
+    "nothing": "There's no {asset} to convert in this account."
   }
 }

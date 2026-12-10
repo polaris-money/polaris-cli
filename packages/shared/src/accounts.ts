@@ -155,6 +155,11 @@ export interface AccountDetail extends AccountSummary {
   ownerId: string;
   wallets: AccountWallet[];
   balances: AssetBalance[];
+  /**
+   * Assets sent to the account's address outside its currency (e.g. ETH in a
+   * USD account): not in its balance. The owner can convert them into it.
+   */
+  otherBalances: AssetBalance[];
   members: Member[];
   approvalPolicy: ApprovalPolicy | null;
   /** What the owner's membership allows (people, approval rules). */

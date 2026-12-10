@@ -78,10 +78,16 @@ export function conversionTargets(
 /** Body of POST /api/accounts/{id}/convert/quote. */
 export interface ConversionQuoteRequest {
   toAccountId: string;
-  /** Decimal string in the source account's currency. */
+  /** Decimal string in the source account's currency (or `fromAsset`). */
   amount: string;
   /** Omitted: Tempo when it can, else the best network holding funds. */
   network?: NetworkId;
+  /**
+   * Converts this asset, held outside the account's currency (one of its
+   * `otherBalances`), instead of the account's currency. Needs `network`.
+   * `toAccountId` may then be the same account: into its own currency.
+   */
+  fromAsset?: AssetId;
 }
 
 /** Body of POST /api/accounts/{id}/convert. */

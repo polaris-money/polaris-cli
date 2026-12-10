@@ -113,7 +113,10 @@
     "confirmRemove": "Hapus",
     "confirmRevoke": "Batalkan undangan",
     "keep": "Simpan",
-    "removeFailed": "Tidak dapat memperbarui tim. Coba lagi."
+    "removeFailed": "Tidak dapat memperbarui tim. Coba lagi.",
+    "otherAssets": "Aset lainnya",
+    "otherAssetsHint": "Dikirim ke alamat ini tetapi bukan dalam {currency}, jadi tidak termasuk dalam saldo.",
+    "otherAssetsConvert": "Konversikan ke {currency} untuk menggunakannya."
   },
   "Invite": {
     "title": "Undang anggota tim",
@@ -176,7 +179,8 @@
     "usernameHint": "Orang lain dapat membayar Anda dengan username @{username}.",
     "modeLink": "Tautan pembayaran",
     "modeAddress": "Alamat dompet",
-    "linkHint": "Siapa pun bisa memindai ini dengan kamera ponsel untuk membayar Anda."
+    "linkHint": "Siapa pun bisa memindai ini dengan kamera ponsel untuk membayar Anda.",
+    "onlyAssets": "Hanya {assets} di {network} yang dihitung untuk akun {currency} ini. Aset lain yang dikirim ke sini muncul di Aset lainnya."
   },
   "Payments": {
     "title": "Pembayaran",
@@ -1662,5 +1666,12 @@
     "read": "Baca perbandingannya",
     "all": "Semua perbandingan",
     "note": "Kami memeriksa informasi publik {name} ({site}) pada {date}. Produk, harga, dan ketersediaan dapat berubah, jadi periksa {site} untuk informasi terbaru. {name} adalah merek dagang milik pemiliknya, dan Polaris Money tidak berafiliasi dengannya."
+  },
+  "ConvertAsset": {
+    "title": "Konversi {asset}",
+    "youConvert": "Anda mengonversi",
+    "confirm": "Konversi ke {currency}",
+    "retry": "Coba lagi",
+    "nothing": "Tidak ada {asset} untuk dikonversi di akun ini."
   }
 }

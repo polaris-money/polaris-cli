@@ -113,7 +113,10 @@
     "confirmRemove": "Quitar",
     "confirmRevoke": "Cancelar invitación",
     "keep": "Mantener",
-    "removeFailed": "No se pudo actualizar el equipo. Inténtalo de nuevo."
+    "removeFailed": "No se pudo actualizar el equipo. Inténtalo de nuevo.",
+    "otherAssets": "Otros activos",
+    "otherAssetsHint": "Enviados a esta dirección pero no en {currency}, así que no forman parte del saldo.",
+    "otherAssetsConvert": "Conviértelos a {currency} para usarlos."
   },
   "Invite": {
     "title": "Invitar miembro",
@@ -176,7 +179,8 @@
     "usernameHint": "Otros pueden pagarte con tu usuario @{username}.",
     "modeLink": "Enlace de pago",
     "modeAddress": "Dirección de billetera",
-    "linkHint": "Cualquiera puede escanearlo con la cámara del móvil para pagarte."
+    "linkHint": "Cualquiera puede escanearlo con la cámara del móvil para pagarte.",
+    "onlyAssets": "Solo {assets} en {network} cuentan para esta cuenta en {currency}. Cualquier otra cosa enviada aquí aparece en Otros activos."
   },
   "Payments": {
     "title": "Pagos",
@@ -1662,5 +1666,12 @@
     "read": "Leer la comparación",
     "all": "Todas las comparaciones",
     "note": "Revisamos la información pública de {name} ({site}) el {date}. Los productos, los precios y la disponibilidad cambian, así que consulta {site} para ver lo más reciente. {name} es una marca de su titular, y Polaris Money no está afiliada a ella."
+  },
+  "ConvertAsset": {
+    "title": "Convertir {asset}",
+    "youConvert": "Conviertes",
+    "confirm": "Convertir a {currency}",
+    "retry": "Reintentar",
+    "nothing": "No hay {asset} para convertir en esta cuenta."
   }
 }
