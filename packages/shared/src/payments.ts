@@ -19,6 +19,7 @@ import {
   type TokenDeployment,
   tokensForCurrency,
 } from "./assets";
+import type { Attachment } from "./attachments";
 import { addDecimals, compareDecimals, isDecimal, toRaw } from "./money";
 import type { PublicUser } from "./users";
 
@@ -177,7 +178,15 @@ export interface TransactionDetail {
   transaction: Transaction;
   /** Only for the sending account's members (never the recipient). */
   payment: Payment | null;
+  /** Receipts and invoices, for this account's members only. */
+  attachments: Attachment[];
+  /** Whether the caller can attach files (viewers can't). */
+  canAttach: boolean;
 }
+
+/** The transaction ID of a payment on the sending account. */
+export const paymentTransactionId = (paymentId: string) =>
+  `payment_${paymentId}`;
 
 export interface PaymentsResponse {
   payments: Payment[];

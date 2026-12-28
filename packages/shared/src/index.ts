@@ -4,6 +4,7 @@ export * from "./admin";
 export * from "./agents";
 export * from "./api";
 export * from "./assets";
+export * from "./attachments";
 export * from "./auth";
 export * from "./banking";
 export * from "./cards";

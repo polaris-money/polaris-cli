@@ -1424,6 +1424,12 @@ export const mutations = {
     invalidates: [queryKeys.agents, ["account"]],
   }),
 
+  removeAttachment: (api: Api) => ({
+    mutationFn: (id: string) =>
+      api<unknown>(`/api/attachments/${id}`, { method: "DELETE" }),
+    invalidates: [queryKeys.transactionDetail],
+  }),
+
   approvePayment: (api: Api) => ({
     mutationFn: (paymentId: string) =>
       api<Payment>(`/api/payments/${paymentId}/approve`, { method: "POST" }),
