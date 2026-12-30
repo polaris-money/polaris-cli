@@ -249,6 +249,8 @@ export interface Withdrawal {
   txHash: string | null;
   explorerUrl: string | null;
   error: string | null;
+  /** The document it pays, for supplier payments. */
+  documentId: string | null;
   createdAt: string;
   /** While it waits for the owner (to them only). */
   signing?: PaymentSigning | null;

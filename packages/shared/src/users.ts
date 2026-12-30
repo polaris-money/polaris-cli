@@ -5,18 +5,32 @@ export const USERNAME_RE = /^[a-z][a-z0-9_]{2,19}$/;
 export const USERNAME_MAX = 20;
 export const DISPLAY_NAME_MAX = 40;
 
-/** Usernames nobody can claim (support impersonation, routes, brand). */
+/** Usernames nobody can claim (support impersonation, routes, brand, mail). */
 export const RESERVED_USERNAMES: ReadonlySet<string> = new Set([
+  "abuse",
+  "accounts",
   "admin",
   "administrator",
   "api",
   "app",
+  "billing",
+  "contact",
+  "docs",
+  "forwarded",
+  "hello",
   "help",
+  "info",
+  "legal",
   "me",
   "money",
+  "noreply",
   "official",
   "polaris",
   "polarismoney",
+  "postmaster",
+  "press",
+  "privacy",
+  "receipts",
   "root",
   "security",
   "send",

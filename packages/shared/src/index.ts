@@ -12,6 +12,7 @@ export * from "./client";
 export * from "./conversations";
 export * from "./conversions";
 export * from "./countries";
+export * from "./documents";
 export * from "./earn";
 export * from "./evm";
 export * from "./fees";

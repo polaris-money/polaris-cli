@@ -58,6 +58,13 @@ import type {
   ConvertRequest,
 } from "./conversions";
 import type {
+  DocumentDetail,
+  DocumentStatus,
+  DocumentsResponse,
+  PayDocumentRequest,
+  UpdateDocumentRequest,
+} from "./documents";
+import type {
   EarnAction,
   EarnActionKind,
   EarnAmountRequest,
@@ -224,6 +231,7 @@ export const queryKeys = {
   admin: ["admin"] as const,
   /** Prefix for one transaction's detail. */
   transactionDetail: ["transaction"] as const,
+  documents: ["documents"] as const,
   /** Prefix for an account's payment activity. */
   accountActivity: ["account-activity"] as const,
   cards: ["cards"] as const,
@@ -520,6 +528,37 @@ export const queries = {
       query.state.data?.status === "processing" && !query.state.data.txHash
         ? 3_000
         : false,
+  }),
+
+  /** Emailed invoices and receipts, newest first. */
+  documents: (api: Api, status: DocumentStatus | null) => ({
+    queryKey: [...queryKeys.documents, "list", status ?? "all"] as const,
+    initialPageParam: null as string | null,
+    queryFn: ({ pageParam }: { pageParam: string | null }) => {
+      const params = [
+        ...(status ? [`status=${status}`] : []),
+        ...(pageParam ? [`cursor=${encodeURIComponent(pageParam)}`] : []),
+      ];
+      return api<DocumentsResponse>(`/api/documents?${params.join("&")}`);
+    },
+    getNextPageParam: (last: DocumentsResponse) => last.nextCursor,
+    // Details appear shortly after a document arrives.
+    refetchInterval: (query: {
+      state: { data?: { pages: DocumentsResponse[] } };
+    }) =>
+      query.state.data?.pages.some((p) =>
+        p.documents.some((d) => d.reading === "pending"),
+      )
+        ? 5_000
+        : false,
+  }),
+
+  documentDetail: (api: Api, id: string) => ({
+    queryKey: [...queryKeys.documents, id] as const,
+    queryFn: () =>
+      api<DocumentDetail>(`/api/documents/${encodeURIComponent(id)}`),
+    refetchInterval: (query: { state: { data?: DocumentDetail } }) =>
+      query.state.data?.document.reading === "pending" ? 3_000 : false,
   }),
 
   /** A transaction and, for the sending account's members, its payment history. */
@@ -1428,6 +1467,47 @@ export const mutations = {
     mutationFn: (id: string) =>
       api<unknown>(`/api/attachments/${id}`, { method: "DELETE" }),
     invalidates: [queryKeys.transactionDetail],
+  }),
+
+  updateDocument: (api: Api, id: string) => ({
+    mutationFn: (change: UpdateDocumentRequest) =>
+      api<DocumentDetail>(`/api/documents/${encodeURIComponent(id)}`, {
+        method: "PATCH",
+        body: JSON.stringify(change),
+      }),
+    invalidates: [queryKeys.documents, queryKeys.transactionDetail],
+  }),
+
+  /** Reads a document's details again after it failed. */
+  readDocument: (api: Api, id: string) => ({
+    mutationFn: () =>
+      api<DocumentDetail>(`/api/documents/${encodeURIComponent(id)}/read`, {
+        method: "POST",
+      }),
+    invalidates: [queryKeys.documents],
+  }),
+
+  /** Pays an approved document by bank transfer (signed on this device). */
+  payDocument: (api: Api, id: string, sign: PaymentSigner) => ({
+    mutationFn: async (req: PayDocumentRequest) => {
+      const withdrawal = await api<Withdrawal>(
+        `/api/documents/${encodeURIComponent(id)}/pay`,
+        { method: "POST", body: JSON.stringify(req) },
+      );
+      const signatures = await signPayment(withdrawal, sign);
+      if (!signatures) return withdrawal;
+      return api<Withdrawal>(`/api/withdrawals/${withdrawal.id}/submit`, {
+        method: "POST",
+        body: JSON.stringify({ signatures }),
+      });
+    },
+    invalidates: [
+      queryKeys.documents,
+      queryKeys.accounts,
+      ["account"],
+      ["bank"],
+      queryKeys.allTransactions,
+    ],
   }),
 
   approvePayment: (api: Api) => ({

@@ -52,7 +52,9 @@ export type NotificationType =
   /** Redeemed rewards (`amount`) arrived in the user's account (`text`). */
   | "rewards_redeemed"
   /** An AI agent (`text`: its name) asked for a virtual card. */
-  | "card_requested";
+  | "card_requested"
+  /** An emailed document (`text`: its sender) matched a transaction. */
+  | "document_matched";
 
 /** Notification types that are also emailed. */
 export const EMAILED_NOTIFICATIONS: readonly NotificationType[] = [
@@ -75,6 +77,7 @@ export const EMAILED_NOTIFICATIONS: readonly NotificationType[] = [
   "merchant_subscription_ended",
   "referral_reward",
   "rewards_redeemed",
+  "document_matched",
 ];
 
 export interface AppNotification {
@@ -83,6 +86,8 @@ export interface AppNotification {
   /** Who did it (requested, paid, sent, wrote). */
   actor: PublicUser | null;
   requestId: string | null;
+  /** The document (document_matched). */
+  documentId: string | null;
   amount: string | null;
   currency: Currency | null;
   /**
@@ -114,8 +119,10 @@ export interface UnreadCountResponse {
 export function notificationAppPath(n: {
   type: NotificationType;
   actorUsername?: string | null;
+  documentId?: string | null;
 }): string {
   const { type } = n;
+  if (n.documentId) return `/documents/${n.documentId}`;
   if (type.startsWith("referral_")) return "/referrals";
   if (type === "merchant_sale" || type === "merchant_payout") {
     return "/business";
