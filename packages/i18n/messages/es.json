@@ -1801,6 +1801,8 @@
     "unassign": "Quitar de la transacción",
     "chooseOther": "Elegir una transacción",
     "chooseTitle": "Elegir una transacción",
+    "searchPlaceholder": "Nombre, importe o nota",
+    "searchEmpty": "Sin resultados en {count, plural, one {tu última transacción} other {tus últimas # transacciones}}.",
     "assignHint": "Todas las personas de esa cuenta podrán ver este documento.",
     "pay": "Pagar",
     "payTitle": "Pagar por transferencia",

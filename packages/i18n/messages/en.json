@@ -1801,6 +1801,8 @@
     "unassign": "Remove from transaction",
     "chooseOther": "Choose a transaction",
     "chooseTitle": "Choose a transaction",
+    "searchPlaceholder": "Name, amount or note",
+    "searchEmpty": "No matches in your latest {count, plural, one {# transaction} other {# transactions}}.",
     "assignHint": "Everyone in that account will be able to see this document.",
     "pay": "Pay",
     "payTitle": "Pay by bank transfer",

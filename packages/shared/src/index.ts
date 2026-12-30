@@ -28,4 +28,5 @@ export * from "./qr";
 export * from "./referrals";
 export * from "./requests";
 export * from "./subscriptions";
+export * from "./transaction-search";
 export * from "./users";

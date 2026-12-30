@@ -1801,6 +1801,8 @@
     "unassign": "Lepaskan dari transaksi",
     "chooseOther": "Pilih transaksi",
     "chooseTitle": "Pilih transaksi",
+    "searchPlaceholder": "Nama, jumlah, atau catatan",
+    "searchEmpty": "Tidak ada yang cocok di {count} transaksi terbaru Anda.",
     "assignHint": "Semua orang di akun itu akan bisa melihat dokumen ini.",
     "pay": "Bayar",
     "payTitle": "Bayar lewat transfer bank",

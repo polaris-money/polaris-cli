@@ -1801,6 +1801,8 @@
     "unassign": "从交易中移除",
     "chooseOther": "选择交易",
     "chooseTitle": "选择交易",
+    "searchPlaceholder": "名称、金额或备注",
+    "searchEmpty": "最近 {count} 笔交易中没有匹配项。",
     "assignHint": "该账户中的所有人都能看到这份单据。",
     "pay": "付款",
     "payTitle": "银行转账付款",
