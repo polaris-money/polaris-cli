@@ -248,7 +248,7 @@
     "accessLabel": "Acesso",
     "access_full": "Acesso total",
     "access_readonly": "Somente leitura",
-    "accessHint_full": "Vê seus saldos e transações e também pode enviar pagamentos, comprar, gerenciar assinaturas e pedir cartões, dentro dos limites que você definir.",
+    "accessHint_full": "Vê seus saldos e transações e também pode enviar pagamentos, comprar, gerenciar assinaturas, pedir cartões e anexar recibos, dentro dos limites que você definir.",
     "accessHint_readonly": "Vê seus saldos, transações, assinaturas e cartões, mas não pode movimentar dinheiro. É a versão para os diretórios de apps do Claude e do ChatGPT.",
     "skillsTitle": "Adicione a skill da Polaris ao seu agente",
     "serverUrl": "URL do servidor MCP",

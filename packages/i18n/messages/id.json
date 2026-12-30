@@ -248,7 +248,7 @@
     "accessLabel": "Akses",
     "access_full": "Akses penuh",
     "access_readonly": "Hanya baca",
-    "accessHint_full": "Melihat saldo dan transaksi Anda, dan juga bisa mengirim pembayaran, membeli, mengelola langganan, dan meminta kartu, dalam batas yang Anda tetapkan.",
+    "accessHint_full": "Melihat saldo dan transaksi Anda, dan juga bisa mengirim pembayaran, membeli, mengelola langganan, meminta kartu, dan melampirkan struk, dalam batas yang Anda tetapkan.",
     "accessHint_readonly": "Melihat saldo, transaksi, langganan, dan kartu Anda, tetapi tidak bisa memindahkan uang. Ini versi untuk direktori aplikasi Claude dan ChatGPT.",
     "skillsTitle": "Tambahkan skill Polaris ke agen Anda",
     "serverUrl": "URL server MCP",

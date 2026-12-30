@@ -24,6 +24,8 @@ polaris total [--currency USD]    Total across accounts
 polaris transactions [--account <id>] [--limit 20] [--cursor <c>]
 polaris pay --account <id> --to <address> --amount <n> --asset <asset> --network <network> [--yes]
 polaris payment <paymentId>       Status of a payment
+polaris upload <file>             Upload a receipt or invoice and get its file ID
+polaris attach <file|fileId> --transaction <id>
 polaris shop <handle|url>         A business's products and prices
 polaris buy --account <id> --business <handle> --product <id> [--price <id>] [--yes]
 polaris buy --account <id> --link <url> [--amount <n>] [--yes]
@@ -41,6 +43,10 @@ Add `--json` to any command for machine-readable output. Payments above the limi
 ### Buying from a business
 
 `polaris shop acme` lists what the business sells, with product and price IDs. `polaris buy` shows the amount (and, for subscriptions, when it renews) and asks before paying. Subscriptions are charged again every period from the same account, within the CLI's limits, until you run `polaris unsubscribe` or cancel them in the app. A cancelled subscription stays usable until the end of the period already paid.
+
+### Receipts and invoices
+
+`polaris attach invoice.pdf --transaction <id>` attaches a file to a transaction (find its ID with `polaris transactions`), where everyone in that account can open it. To do it in two steps, `polaris upload` returns a file ID that `polaris attach` accepts for a day; after that, a file nobody attached is deleted. PDF, JPEG, PNG and WebP files work, up to 4 MB each and 10 per transaction. The CLI can't open or remove attached files.
 
 ### Agent accounts
 

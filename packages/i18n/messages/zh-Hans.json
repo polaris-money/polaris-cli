@@ -248,7 +248,7 @@
     "accessLabel": "访问权限",
     "access_full": "完全访问",
     "access_readonly": "只读",
-    "accessHint_full": "可查看你的余额和交易，还可以在你设置的限额内付款、购买、管理订阅和申请卡片。",
+    "accessHint_full": "可查看你的余额和交易，还可以在你设置的限额内付款、购买、管理订阅、申请卡片和附加收据。",
     "accessHint_readonly": "可查看你的余额、交易、订阅和卡片，但不能转移资金。这是面向 Claude 和 ChatGPT 应用目录的版本。",
     "skillsTitle": "为你的代理添加 Polaris skill",
     "serverUrl": "MCP 服务器地址",

@@ -7,6 +7,8 @@ import {
   type AgentCardsResponse,
   ApiError,
   ASSET_IDS,
+  ATTACHMENT_MAX_MB,
+  ATTACHMENTS_MAX,
   CARD_FUNDINGS,
   type CardFunding,
   type CardRequest,
@@ -26,8 +28,10 @@ import {
   type Subscription,
   type SubscriptionsResponse,
   type TransactionsResponse,
+  type UploadedFile,
 } from "@polaris/shared";
 import { clearSession, credentialsPath, loadSession } from "./credentials";
+import { isFileId, postFile, readAttachment } from "./files";
 import { accessToken, CliError, login, revoke } from "./oauth";
 import { signIfNeeded } from "./signer";
 import {
@@ -57,6 +61,10 @@ Commands:
   pay --account <id> --to <address> --amount <n> --asset <asset> --network <network> [--yes]
                                 Send a payment (within this CLI's limits)
   payment <paymentId>           Status of a payment
+  upload <file>                 Upload a receipt or invoice (PDF, JPEG, PNG, WebP; up to ${ATTACHMENT_MAX_MB} MB) and get
+                                its file ID, to attach within a day
+  attach <file|fileId> --transaction <id>
+                                Attach a receipt or invoice to a transaction
   shop <handle|url>             A business's products and prices (or what a payment link asks for)
   buy --account <id> --business <handle> --product <id> [--price <id>] [--yes]
   buy --account <id> --link <url> [--amount <n>] [--yes]
@@ -112,6 +120,13 @@ const ERRORS: Record<string, string> = {
     "Agent accounts can't do that (no subscriptions, teammates or approval rules).",
   policy_violation:
     "Refused by the account's limits (max per payment, or not a plain payment).",
+  invalid_file: "Only PDF, JPEG, PNG and WebP files work.",
+  file_too_large: `Files can be up to ${ATTACHMENT_MAX_MB} MB.`,
+  too_many_files: `A transaction can have up to ${ATTACHMENTS_MAX} files.`,
+  too_many_uploads:
+    "Too many uploaded files are waiting. Attach them first, or try again tomorrow.",
+  already_attached: "That file is already attached to another transaction.",
+  uploads_unavailable: "Files can't be uploaded right now. Try again later.",
   not_cancellable:
     "This subscription isn't active, so there's nothing to cancel.",
   card_exists: "This account already has a card (one card per account).",
@@ -164,6 +179,7 @@ async function main(argv: string[]): Promise<void> {
       agent: { type: "string" },
       funding: { type: "string" },
       name: { type: "string" },
+      transaction: { type: "string" },
     },
   });
   const [command, arg] = positionals;
@@ -303,6 +319,7 @@ async function main(argv: string[]): Promise<void> {
           t.status,
           short(t.counterparty),
           t.initiatedBy?.name ?? "",
+          t.id,
         ]);
         const more = res.nextCursor
           ? `\n\nMore: --cursor ${res.nextCursor}`
@@ -317,6 +334,7 @@ async function main(argv: string[]): Promise<void> {
                 "STATUS",
                 "COUNTERPARTY",
                 "BY",
+                "ID",
               ],
               rows,
             ) + more
@@ -359,6 +377,42 @@ async function main(argv: string[]): Promise<void> {
         `/api/payments/${encodeURIComponent(arg)}`,
       );
       out(payment, () => describePayment(payment));
+      return;
+    }
+
+    case "upload": {
+      if (!arg) throw new CliError("Usage: polaris upload <file>");
+      const file = await postFile<UploadedFile>(
+        baseUrl,
+        "/api/attachments",
+        readAttachment(arg),
+      );
+      out(
+        file,
+        () =>
+          `Uploaded ${file.name}\nFile ID: ${file.id}\nAttach it before ${file.expiresAt.slice(0, 16).replace("T", " ")} UTC, or it's deleted: polaris attach ${file.id} --transaction <id>`,
+      );
+      return;
+    }
+
+    case "attach": {
+      const { transaction } = values;
+      if (!arg || !transaction) {
+        throw new CliError(
+          "Usage: polaris attach <file|fileId> --transaction <transactionId>",
+        );
+      }
+      const path = `/api/transactions/${encodeURIComponent(transaction)}/attachments`;
+      const { id } = isFileId(arg)
+        ? await api<{ id: string }>(path, {
+            method: "POST",
+            body: JSON.stringify({ fileId: arg }),
+          })
+        : await postFile<{ id: string }>(baseUrl, path, readAttachment(arg));
+      out(
+        { id, transactionId: transaction },
+        () => `Attached to ${transaction}.`,
+      );
       return;
     }
 

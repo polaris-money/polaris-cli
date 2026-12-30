@@ -9,6 +9,10 @@ export const ATTACHMENT_MAX_BYTES = ATTACHMENT_MAX_MB * 1024 * 1024;
 /** Files per transaction. */
 export const ATTACHMENTS_MAX = 10;
 export const ATTACHMENT_NAME_MAX = 120;
+/** A file uploaded on its own is deleted if it isn't attached by then. */
+export const UPLOAD_TTL_HOURS = 24;
+/** Uploads one person or agent can have waiting to be attached. */
+export const UPLOADS_MAX = 50;
 
 export const ATTACHMENT_TYPES = [
   "application/pdf",
@@ -31,6 +35,17 @@ export interface Attachment {
   canRemove: boolean;
 }
 
+/** POST /api/attachments: a file to attach to a transaction later. */
+export interface UploadedFile {
+  id: string;
+  name: string;
+  contentType: AttachmentType;
+  /** Bytes. */
+  size: number;
+  /** When it's deleted, unless it's attached before. */
+  expiresAt: string;
+}
+
 /** GET /api/attachments/{id}: a private link that stops working soon. */
 export interface AttachmentLink {
   url: string;
@@ -40,6 +55,8 @@ export type AttachmentError =
   | "invalid_file"
   | "file_too_large"
   | "too_many_files"
+  | "too_many_uploads"
+  | "already_attached"
   | "uploads_unavailable";
 
 /** Why a picked file can't be attached, before uploading it. */
