@@ -23,6 +23,7 @@ export * from "./merchants";
 export * from "./money";
 export * from "./notifications";
 export * from "./onramp";
+export * from "./payment-webhooks";
 export * from "./payments";
 export * from "./qr";
 export * from "./referrals";

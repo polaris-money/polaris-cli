@@ -109,6 +109,10 @@ import type {
   UnreadCountResponse,
 } from "./notifications";
 import type { OnrampSession, OnrampStatus } from "./onramp";
+import type {
+  PaymentWebhookResponse,
+  WebhookAttempt,
+} from "./payment-webhooks";
 import {
   base64ToBytes,
   type OwnerSignatureRequest,
@@ -227,6 +231,7 @@ export const queryKeys = {
   referrals: ["referrals"] as const,
   membership: ["membership"] as const,
   accountDeletion: ["account-deletion"] as const,
+  paymentWebhook: ["payment-webhook"] as const,
   /** Prefix for everything in the admin console. */
   admin: ["admin"] as const,
   /** Prefix for one transaction's detail. */
@@ -407,6 +412,13 @@ export const queries = {
   }),
 
   /** The user's business, or null before setup. */
+  /** Where the user's received payments are posted, if set. */
+  paymentWebhook: (api: Api) => ({
+    queryKey: queryKeys.paymentWebhook,
+    queryFn: async () =>
+      (await api<PaymentWebhookResponse>("/api/payment-webhook")).webhook,
+  }),
+
   merchant: (api: Api) => ({
     queryKey: queryKeys.merchant,
     queryFn: async () =>
@@ -1000,6 +1012,30 @@ export const mutations = {
         { method: "POST", body: JSON.stringify(change) },
       ),
     invalidates: [queryKeys.admin],
+  }),
+
+  setPaymentWebhook: (api: Api) => ({
+    mutationFn: (url: string) =>
+      api<PaymentWebhookResponse>("/api/payment-webhook", {
+        method: "PUT",
+        body: JSON.stringify({ url }),
+      }),
+    invalidates: [queryKeys.paymentWebhook],
+  }),
+
+  removePaymentWebhook: (api: Api) => ({
+    mutationFn: () =>
+      api<PaymentWebhookResponse>("/api/payment-webhook", {
+        method: "DELETE",
+      }),
+    invalidates: [queryKeys.paymentWebhook],
+  }),
+
+  /** Sends a sample event now. */
+  testPaymentWebhook: (api: Api) => ({
+    mutationFn: () =>
+      api<WebhookAttempt>("/api/payment-webhook/test", { method: "POST" }),
+    invalidates: [queryKeys.paymentWebhook],
   }),
 
   deleteAccount: (api: Api) => ({

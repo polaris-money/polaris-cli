@@ -1835,5 +1835,27 @@
     "errorTooMany": "该交易的文件数量已达上限。",
     "errorGeneric": "出了点问题，请重试。",
     "linkHint": "发票和收据"
+  },
+  "PaymentWebhook": {
+    "title": "收款 Webhook",
+    "body": "每次收到付款时，你的服务器都会收到一条带签名的消息。",
+    "guide": "阅读设置指南",
+    "url": "端点 URL",
+    "urlHint": "你服务器上的公开地址，以 https:// 开头。",
+    "invalidUrl": "请输入公开的 https:// 地址。",
+    "save": "保存",
+    "secret": "签名密钥",
+    "show": "显示",
+    "hide": "隐藏",
+    "secretHint": "用它确认消息来自 Polaris。请只保存在你的服务器上。",
+    "test": "发送测试事件",
+    "lastOk": "上一个事件已于 {date} 送达。",
+    "lastFailed": "上一个事件于 {date} 发送失败。你的服务器返回状态码 {status}。",
+    "lastUnreachable": "上一个事件于 {date} 发送失败。你的服务器没有响应。",
+    "remove": "关闭 Webhook",
+    "removeTitle": "关闭收款 Webhook？",
+    "removeBody": "Polaris 将不再向 {url} 发送付款信息。如果重新设置，你会得到新的签名密钥。",
+    "cancel": "取消",
+    "failed": "出了点问题，请重试。"
   }
 }

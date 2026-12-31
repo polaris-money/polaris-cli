@@ -1835,5 +1835,27 @@
     "errorTooMany": "That transaction already has the most files it can hold.",
     "errorGeneric": "Something went wrong. Try again.",
     "linkHint": "Invoices and receipts"
+  },
+  "PaymentWebhook": {
+    "title": "Payment webhook",
+    "body": "Get a signed message on your server each time you receive a payment.",
+    "guide": "Read the setup guide",
+    "url": "Endpoint URL",
+    "urlHint": "A public address on your server, starting with https://.",
+    "invalidUrl": "Enter a public https:// address.",
+    "save": "Save",
+    "secret": "Signing secret",
+    "show": "Show",
+    "hide": "Hide",
+    "secretHint": "Use it to check that a message came from Polaris. Keep it on your server.",
+    "test": "Send test event",
+    "lastOk": "Last event delivered on {date}.",
+    "lastFailed": "Last event failed on {date}. Your server answered with status {status}.",
+    "lastUnreachable": "Last event failed on {date}. Your server didn't answer.",
+    "remove": "Turn off webhook",
+    "removeTitle": "Turn off the payment webhook?",
+    "removeBody": "Polaris stops sending payments to {url}. If you set it up again, you get a new signing secret.",
+    "cancel": "Cancel",
+    "failed": "Something went wrong. Try again."
   }
 }

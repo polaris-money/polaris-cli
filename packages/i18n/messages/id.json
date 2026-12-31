@@ -1835,5 +1835,27 @@
     "errorTooMany": "Transaksi itu sudah berisi jumlah file maksimum.",
     "errorGeneric": "Terjadi kesalahan. Coba lagi.",
     "linkHint": "Faktur dan struk"
+  },
+  "PaymentWebhook": {
+    "title": "Webhook pembayaran",
+    "body": "Dapatkan pesan bertanda tangan di server Anda setiap kali Anda menerima pembayaran.",
+    "guide": "Baca panduan penyiapan",
+    "url": "URL endpoint",
+    "urlHint": "Alamat publik di server Anda, diawali https://.",
+    "invalidUrl": "Masukkan alamat https:// publik.",
+    "save": "Simpan",
+    "secret": "Kunci rahasia tanda tangan",
+    "show": "Tampilkan",
+    "hide": "Sembunyikan",
+    "secretHint": "Gunakan untuk memastikan pesan berasal dari Polaris. Simpan di server Anda.",
+    "test": "Kirim peristiwa uji",
+    "lastOk": "Peristiwa terakhir terkirim pada {date}.",
+    "lastFailed": "Peristiwa terakhir gagal pada {date}. Server Anda menjawab dengan status {status}.",
+    "lastUnreachable": "Peristiwa terakhir gagal pada {date}. Server Anda tidak menjawab.",
+    "remove": "Nonaktifkan webhook",
+    "removeTitle": "Nonaktifkan webhook pembayaran?",
+    "removeBody": "Polaris berhenti mengirim pembayaran ke {url}. Jika Anda menyiapkannya lagi, Anda mendapat kunci rahasia baru.",
+    "cancel": "Batal",
+    "failed": "Terjadi kesalahan. Coba lagi."
   }
 }

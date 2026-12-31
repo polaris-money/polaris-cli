@@ -1835,5 +1835,27 @@
     "errorTooMany": "Essa transação já tem o máximo de arquivos.",
     "errorGeneric": "Algo deu errado. Tente de novo.",
     "linkHint": "Faturas e recibos"
+  },
+  "PaymentWebhook": {
+    "title": "Webhook de pagamentos",
+    "body": "Receba uma mensagem assinada no seu servidor sempre que você receber um pagamento.",
+    "guide": "Ler o guia de configuração",
+    "url": "URL do endpoint",
+    "urlHint": "Um endereço público no seu servidor, começando com https://.",
+    "invalidUrl": "Digite um endereço https:// público.",
+    "save": "Salvar",
+    "secret": "Segredo de assinatura",
+    "show": "Mostrar",
+    "hide": "Ocultar",
+    "secretHint": "Use-o para confirmar que a mensagem veio da Polaris. Guarde-o no seu servidor.",
+    "test": "Enviar evento de teste",
+    "lastOk": "Último evento entregue em {date}.",
+    "lastFailed": "O último evento falhou em {date}. Seu servidor respondeu com o status {status}.",
+    "lastUnreachable": "O último evento falhou em {date}. Seu servidor não respondeu.",
+    "remove": "Desativar webhook",
+    "removeTitle": "Desativar o webhook de pagamentos?",
+    "removeBody": "A Polaris deixa de enviar pagamentos para {url}. Se você configurar de novo, receberá um novo segredo de assinatura.",
+    "cancel": "Cancelar",
+    "failed": "Algo deu errado. Tente novamente."
   }
 }
