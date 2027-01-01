@@ -18,6 +18,17 @@
     "updateReady": "Pembaruan siap · Mulai ulang",
     "updateAvailable": "Pembaruan tersedia · Unduh"
   },
+  "Welcome": {
+    "deck": "Yang bisa dilakukan Polaris",
+    "accounts": "Satu tempat untuk <em>dolar dan euro</em> Anda",
+    "seconds": "Kirim uang ke seluruh dunia dalam hitungan <em>detik</em>",
+    "paid": "Terima pembayaran <em>langsung</em> ke akun Anda",
+    "agents": "Beri agen AI akun, dengan <em>batas</em> yang Anda tentukan",
+    "cashback": "Hingga {max}% <em>kembali</em> saat membayar bisnis di Polaris",
+    "createTitle": "Buka akun Anda",
+    "logInTitle": "Selamat datang kembali",
+    "back": "Kembali"
+  },
   "SignIn": {
     "withEmail": "Masuk dengan email",
     "codeSentTo": "Masukkan kode yang dikirim ke {email}",

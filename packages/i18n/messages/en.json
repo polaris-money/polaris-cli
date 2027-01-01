@@ -18,6 +18,17 @@
     "updateReady": "Update ready · Restart",
     "updateAvailable": "Update available · Get it"
   },
+  "Welcome": {
+    "deck": "What Polaris does",
+    "accounts": "One home for your <em>dollars and euros</em>",
+    "seconds": "Send money across the world in <em>seconds</em>",
+    "paid": "Get paid <em>directly</em> into your account",
+    "agents": "Give AI agents an account, with <em>limits</em> you set",
+    "cashback": "Up to {max}% <em>back</em> when you pay businesses on Polaris",
+    "createTitle": "Open your account",
+    "logInTitle": "Welcome back",
+    "back": "Back"
+  },
   "SignIn": {
     "withEmail": "Sign in with email",
     "codeSentTo": "Enter the code sent to {email}",

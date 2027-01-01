@@ -18,6 +18,17 @@
     "updateReady": "更新の準備ができました · 再起動",
     "updateAvailable": "更新があります · 入手する"
   },
+  "Welcome": {
+    "deck": "Polarisでできること",
+    "accounts": "<em>ドルもユーロも</em>、\nひとつの場所に",
+    "seconds": "世界中への送金が、\n<em>数秒</em>で",
+    "paid": "支払いを、\n<em>そのまま</em>口座で受け取る",
+    "agents": "AIエージェントに口座を。\n<em>上限</em>はあなたが決める",
+    "cashback": "Polaris加盟店なら\n最大{max}%<em>還元</em>",
+    "createTitle": "口座を開設",
+    "logInTitle": "おかえりなさい",
+    "back": "戻る"
+  },
   "SignIn": {
     "withEmail": "メールアドレスでログイン",
     "codeSentTo": "{email}に届いたコードを入力してください",

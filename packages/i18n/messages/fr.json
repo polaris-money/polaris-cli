@@ -18,6 +18,17 @@
     "updateReady": "Mise à jour prête · Redémarrer",
     "updateAvailable": "Mise à jour disponible · Télécharger"
   },
+  "Welcome": {
+    "deck": "Ce que fait Polaris",
+    "accounts": "Un seul endroit pour vos <em>dollars et euros</em>",
+    "seconds": "Envoyez de l’argent partout en quelques <em>secondes</em>",
+    "paid": "Recevez vos paiements <em>directement</em> sur votre compte",
+    "agents": "Un compte pour vos agents IA, avec les <em>limites</em> que vous fixez",
+    "cashback": "Jusqu’à {max} % de <em>cashback</em> chez les entreprises Polaris",
+    "createTitle": "Ouvrez votre compte",
+    "logInTitle": "Bon retour parmi nous",
+    "back": "Retour"
+  },
   "SignIn": {
     "withEmail": "Se connecter par e-mail",
     "codeSentTo": "Saisissez le code envoyé à {email}",
