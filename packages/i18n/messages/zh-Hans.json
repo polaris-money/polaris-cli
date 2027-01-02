@@ -23,6 +23,8 @@
     "accounts": "<em>美元和欧元</em>，\n一处管理",
     "seconds": "向全球汇款，\n只需<em>几秒</em>",
     "paid": "收款<em>直达</em>你的账户",
+    "receipts": "自动识别收据，\n并<em>匹配</em>付款",
+    "team": "邀请<em>团队</em>加入，\n角色与审批由你设定",
     "agents": "给 AI 代理一个账户，\n<em>限额</em>由你设定",
     "cashback": "在 Polaris 向商家付款，\n最高<em>返</em> {max}%",
     "createTitle": "开设账户",

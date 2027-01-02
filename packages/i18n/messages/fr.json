@@ -23,6 +23,8 @@
     "accounts": "Un seul endroit pour vos <em>dollars et euros</em>",
     "seconds": "Envoyez de l’argent partout en quelques <em>secondes</em>",
     "paid": "Recevez vos paiements <em>directement</em> sur votre compte",
+    "receipts": "Reçus lus et associés <em>automatiquement</em> à vos paiements",
+    "team": "Votre <em>équipe</em>, avec rôles et approbations",
     "agents": "Un compte pour vos agents IA, avec les <em>limites</em> que vous fixez",
     "cashback": "Jusqu’à {max} % de <em>cashback</em> chez les entreprises Polaris",
     "createTitle": "Ouvrez votre compte",

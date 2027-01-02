@@ -23,6 +23,8 @@
     "accounts": "<em>ドルもユーロも</em>、\nひとつの場所に",
     "seconds": "世界中への送金が、\n<em>数秒</em>で",
     "paid": "支払いを、\n<em>そのまま</em>口座で受け取る",
+    "receipts": "領収書を読み取り、\n支払いに<em>自動で紐づけ</em>",
+    "team": "<em>チーム</em>で使える。\n役割も承認も",
     "agents": "AIエージェントに口座を。\n<em>上限</em>はあなたが決める",
     "cashback": "Polaris加盟店なら\n最大{max}%<em>還元</em>",
     "createTitle": "口座を開設",
